@@ -1,0 +1,32 @@
+// Cloudflare config: a Worker (worker/index.ts) that runs games of Hindsight,
+// each one a Durable Object, and serves the built page from dist/.
+{
+  "name": "hindsight",
+  "compatibility_date": "2026-10-01",
+  "main": "worker/index.ts",
+  // wrangler deploy creates the DNS record and certificate for the domain.
+  // previews_enabled also serves each branch's preview at
+  // <preview-name>.hindsight.smalldetour.app.
+  "routes": [{ "pattern": "hindsight.smalldetour.app", "custom_domain": true, "previews_enabled": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Each game with friends is a Durable Object (worker/room.ts): it keeps the
+  // players' live connections and the turn's clock.
+  "durable_objects": {
+    "bindings": [{ "name": "HINDSIGHT", "class_name": "HindsightRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HindsightRoom"] }],
+  // Branch builds run `wrangler preview`, which needs this block. Previews
+  // don't inherit the bindings above, so each one is declared again here.
+  "previews": {
+    // Each preview gets its own games, deleted with the preview.
+    "durable_objects": {
+      "bindings": [{ "name": "HINDSIGHT", "class_name": "HindsightRoom" }]
+    }
+  },
+  "preview_urls": true
+}

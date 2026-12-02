@@ -1,0 +1,1957 @@
+/*
+ * The two worlds, on top of style.css: Strata (an 8-bit dig) and Hindsight
+ * (an eye test), plus the first screen that picks between them. world.ts
+ * sets data-world on <html>: "strata", "hindsight", or "choose" on the first screen.
+ */
+
+/* ============================== The first screen ============================== */
+:root[data-world='choose'] {
+  color-scheme: dark;
+  --bg: #121212;
+  --bg-2: #1c1c1c;
+  --panel: #1e1e1e;
+  --ink: #f2f2f2;
+  --muted: #a0a0a0;
+  --line: #333;
+  font-family: 'Heebo', system-ui, sans-serif;
+}
+:root[data-world='choose'] body {
+  background: #121212;
+}
+.chooser {
+  gap: 14px;
+}
+.choose-title {
+  margin: 4px 0 6px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.world-tile {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 0 0 20px;
+  overflow: hidden;
+  text-align: center;
+  color: inherit;
+  transition: transform 0.12s;
+}
+.world-tile:active {
+  transform: scale(0.98);
+}
+.world-name {
+  font-size: 34px;
+  line-height: 1.1;
+}
+.world-slogan {
+  font-size: 17px;
+  padding: 0 16px;
+}
+.world-play {
+  justify-self: center;
+  margin-top: 6px;
+  padding: 10px 30px;
+  font-weight: 800;
+}
+/* Each tile is drawn in its own world's style, whatever the page around it. */
+.world-tile.strata {
+  background: #5a3a22;
+  color: #fff4dc;
+  font-family: 'Pixelify Sans', 'Secular One', sans-serif;
+  box-shadow:
+    0 -4px 0 0 #1d130c,
+    0 4px 0 0 #1d130c,
+    -4px 0 0 0 #1d130c,
+    4px 0 0 0 #1d130c;
+  margin: 4px;
+}
+.world-tile.strata .world-name {
+  font-family: 'Press Start 2P', 'Secular One', monospace;
+  font-size: 26px;
+  color: #ffd34d;
+  text-shadow: 3px 3px 0 #1d130c;
+}
+.world-tile.strata .world-play {
+  background: #ffd34d;
+  color: #1d130c;
+  box-shadow:
+    inset -4px -4px 0 0 #c99a1e,
+    0 -4px 0 0 #1d130c,
+    0 4px 0 0 #1d130c,
+    -4px 0 0 0 #1d130c,
+    4px 0 0 0 #1d130c;
+  text-transform: uppercase;
+}
+.world-tile.hindsight {
+  background: #f6f5f0;
+  color: #111;
+  font-family: 'Heebo', system-ui, sans-serif;
+  border-radius: 16px;
+}
+.world-tile.hindsight .world-name {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.world-tile.hindsight .world-play {
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+}
+.art {
+  height: 150px;
+  position: relative;
+}
+.art.dig {
+  display: grid;
+  grid-template-rows: 30px 10px 1fr 1fr 1fr;
+}
+.art.dig i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 18px;
+}
+.art.dig .sky {
+  background:
+    linear-gradient(90deg, transparent 70%, #fff 70% 76%, transparent 76%) 0 8px / 100% 8px no-repeat,
+    #6ec6ff;
+}
+.art.dig .grass {
+  background: repeating-linear-gradient(90deg, #4caf50 0 10px, #2e7d32 10px 20px);
+}
+.art.dig .l1 {
+  background: #b98a5a;
+  justify-items: start;
+  padding-inline-start: 22%;
+}
+.art.dig .l2 {
+  background: #8a5a34;
+  justify-items: end;
+  padding-inline-end: 26%;
+}
+.art.dig .l3 {
+  background: #4a2f1d;
+}
+.art.chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 18px;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 900;
+  line-height: 1;
+}
+.art.chart b:nth-child(1) {
+  font-size: 54px;
+}
+.art.chart b:nth-child(2) {
+  font-size: 30px;
+  letter-spacing: 0.3em;
+}
+.art.chart b:nth-child(3) {
+  font-size: 20px;
+  letter-spacing: 0.3em;
+}
+.art.chart b:nth-child(4) {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+/* ================================ Particles ================================ */
+.burst {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: burst 1.1s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+.burst.pixel i {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  animation-timing-function: steps(10);
+}
+
+/* =========================== Strata: an 8-bit dig =========================== */
+:root[data-world='strata'] {
+  color-scheme: dark;
+  --depth: 0;
+  --soil: #1d130c;
+  --bg: color-mix(in srgb, #140c07 calc(var(--depth) * 100%), #5a3a22);
+  --bg-2: #4a2f1d;
+  --panel: rgb(29 19 12 / 78%);
+  --ink: #fff4dc;
+  --muted: #d9c3a0;
+  --line: #1d130c;
+  --accent: #ffd34d;
+  --accent-ink: #1d130c;
+  --good: #7ed957;
+  --bad: #ff6b4a;
+  --shadow: none;
+  --cat-history: #e0812f;
+  --cat-sports: #3f9b3a;
+  --cat-screen: #8a5cd6;
+  --cat-reality: #d94f8a;
+  --cat-tabloids: #c99a1e;
+  --cat-science: #2f8fd6;
+  --cat-israel: #3d63d9;
+  --radius: 0;
+  --px: 0 -4px 0 0 var(--soil), 0 4px 0 0 var(--soil), -4px 0 0 0 var(--soil), 4px 0 0 0 var(--soil);
+  --pixel: 'Press Start 2P', 'Secular One', monospace;
+  font-family: 'Pixelify Sans', 'Secular One', sans-serif;
+}
+:root[data-world='strata'] body {
+  /* Speckled earth, darker the deeper the dig. */
+  background:
+    radial-gradient(rgb(0 0 0 / 22%) 2px, transparent 2px) 0 0 / 24px 24px,
+    radial-gradient(rgb(255 230 190 / 9%) 2px, transparent 2px) 12px 12px / 24px 24px,
+    var(--bg);
+  background-attachment: fixed;
+  transition: background-color 0.6s;
+}
+/* The surface: every screen's top bar is sky and grass. */
+[data-world='strata'] .screen > .bar:first-child {
+  margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 6px;
+  padding: max(16px, env(safe-area-inset-top)) 16px 18px;
+  background:
+    repeating-linear-gradient(90deg, #4caf50 0 12px, #2e7d32 12px 24px) bottom / 100% 8px no-repeat,
+    linear-gradient(90deg, transparent 64%, #fff 64% 72%, transparent 72%) 0 14px / 100% 8px no-repeat,
+    #6ec6ff;
+  border-bottom: 4px solid var(--soil);
+  color: var(--soil);
+}
+[data-world='strata'] .logo {
+  font-family: var(--pixel);
+  font-size: 22px;
+  letter-spacing: 0;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--soil);
+}
+[data-world='strata'] .logo.small {
+  font-size: 13px;
+}
+[data-world='strata'] .logo-mark {
+  transform: none;
+  border-radius: 0;
+  background: #ffd34d;
+  box-shadow: var(--px);
+  margin: 4px;
+  padding: 6px 8px;
+}
+[data-world='strata'] .logo-mark i {
+  display: none;
+}
+[data-world='strata'] .logo-mark::before {
+  content: '⛏';
+  font-size: 22px;
+  text-shadow: none;
+}
+[data-world='strata'] .logo.small .logo-mark::before {
+  font-size: 14px;
+}
+[data-world='strata'] .slogan {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--soil);
+}
+[data-world='strata'] :is(.btn, .field, .panel, .rules, .code-card, .score, .standings li, .daily-card, .chip, .card) {
+  border: 0;
+  border-radius: 0;
+  margin: 4px;
+}
+[data-world='strata'] .btn {
+  background: #c9a27a;
+  color: var(--soil);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow:
+    inset -4px -4px 0 0 rgb(0 0 0 / 22%),
+    inset 4px 4px 0 0 rgb(255 255 255 / 25%),
+    var(--px);
+}
+[data-world='strata'] .btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+[data-world='strata'] .btn.primary {
+  background: var(--accent);
+  color: var(--soil);
+}
+[data-world='strata'] .btn.small {
+  font-size: 12px;
+}
+[data-world='strata'] .screen > .bar:first-child .btn {
+  font-size: 12px;
+}
+[data-world='strata'] .btn.link {
+  box-shadow: none;
+  background: none;
+  color: var(--muted);
+}
+[data-world='strata'] .field {
+  background: #fff4dc;
+  color: var(--soil);
+  box-shadow: var(--px);
+}
+[data-world='strata'] :is(.panel, .rules, .code-card, .score, .standings li) {
+  background: var(--panel);
+  box-shadow: var(--px);
+}
+[data-world='strata'] :is(.panel-title, .axis, .code, .big-score, .winner h1, .daily-title, .gauge, .card-year, .score-count) {
+  font-family: var(--pixel);
+}
+[data-world='strata'] .panel-title {
+  font-size: 11px;
+  color: var(--accent);
+}
+[data-world='strata'] .axis {
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+[data-world='strata'] .code {
+  font-size: 34px;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--soil);
+}
+[data-world='strata'] .big-score {
+  font-size: 48px;
+  color: var(--accent);
+  text-shadow: 4px 4px 0 var(--soil);
+}
+[data-world='strata'] .winner h1 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+[data-world='strata'] .status {
+  font-size: 20px;
+  text-shadow: 2px 2px 0 var(--soil);
+}
+[data-world='strata'] .status.yours {
+  color: var(--accent);
+}
+[data-world='strata'] .gauge {
+  font-size: 11px;
+  color: var(--accent);
+}
+/* The daily dig: a wooden sign. */
+[data-world='strata'] .daily-card {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgb(0 0 0 / 22%) 22px 26px),
+    #8a5a34;
+  color: #fff4dc;
+  box-shadow: var(--px);
+}
+[data-world='strata'] .daily-title {
+  font-size: 15px;
+  line-height: 1.5;
+  text-shadow: 2px 2px 0 var(--soil);
+}
+[data-world='strata'] .daily-badge {
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--soil);
+  box-shadow: var(--px);
+  margin: 4px;
+}
+[data-world='strata'] .chip {
+  background: #c9a27a;
+  color: var(--soil);
+  box-shadow: var(--px);
+}
+[data-world='strata'] .chip.on {
+  background: var(--accent);
+}
+/* Each layer of the dig is a slab of earth, darker the deeper (older) it lies. */
+[data-world='strata'] .card {
+  --layer: 0;
+  color: var(--soil);
+  background:
+    radial-gradient(rgb(0 0 0 / 12%) 2px, transparent 2px) 0 0 / 14px 14px,
+    color-mix(in srgb, #a8774a calc(var(--layer) * 100%), #e6c9a2);
+  box-shadow: var(--px);
+}
+[data-world='strata'] .card::before {
+  width: 8px;
+}
+[data-world='strata'] .card-cat {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+[data-world='strata'] .card-year {
+  font-size: 15px;
+}
+[data-world='strata'] .card-thumb {
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--soil);
+  image-rendering: pixelated;
+}
+/* The find in hand: a stone tablet, its photo still pixels until it's brushed off. */
+[data-world='strata'] .card.hand {
+  background:
+    radial-gradient(rgb(0 0 0 / 10%) 2px, transparent 2px) 0 0 / 14px 14px,
+    #eadcc0;
+  box-shadow:
+    var(--px),
+    8px 8px 0 0 rgb(0 0 0 / 35%);
+}
+[data-world='strata'] .card.hand .card-text {
+  font-size: 22px;
+}
+[data-world='strata'] .card.hand .card-year {
+  font-size: 30px;
+  color: var(--soil);
+}
+[data-world='strata'] .card-photo {
+  border-bottom: 4px solid var(--soil);
+}
+[data-world='strata'] .card-photo .pixels {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+[data-world='strata'] .card.hand.flip.right {
+  animation: settle 0.5s steps(6);
+}
+@keyframes settle {
+  0% {
+    transform: translateY(-28px);
+  }
+  60% {
+    transform: translateY(6px);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* A cave-in: the card shakes, greys over and cracks. */
+[data-world='strata'] .card.hand.flip.wrong {
+  animation: cave-in 0.6s steps(8) forwards;
+}
+[data-world='strata'] .card.hand.flip.wrong::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 47%, var(--soil) 47% 49%, transparent 49%) 0 0 / 60% 70% no-repeat,
+    linear-gradient(60deg, transparent 48%, var(--soil) 48% 50%, transparent 50%) 100% 100% / 55% 60% no-repeat;
+  opacity: 0.7;
+}
+@keyframes cave-in {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-8px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+  100% {
+    filter: grayscale(0.7) brightness(0.85);
+    transform: rotate(-1.5deg);
+  }
+}
+/* The slot a find would go in: a freshly dug hole. */
+[data-world='strata'] .card.ghost {
+  background: rgb(10 6 3 / 75%);
+  color: #fff4dc;
+  box-shadow:
+    0 0 0 4px var(--accent),
+    inset 0 0 0 2px rgb(0 0 0 / 50%);
+}
+[data-world='strata'] .card.ghost .card-year {
+  color: var(--accent);
+}
+[data-world='strata'] .card.ghost.wrong {
+  background: rgb(60 20 10 / 80%);
+  box-shadow: 0 0 0 4px var(--bad);
+}
+[data-world='strata'] .card.kept {
+  box-shadow:
+    var(--px),
+    0 0 0 8px var(--good);
+}
+[data-world='strata'] .card.drag-float {
+  box-shadow:
+    var(--px),
+    10px 10px 0 0 rgb(0 0 0 / 40%);
+}
+[data-world='strata'] body.dragging .timeline.target {
+  outline: 4px dashed var(--accent);
+  border-radius: 0;
+}
+[data-world='strata'] .marks i {
+  border-radius: 0;
+  width: 14px;
+  height: 14px;
+  background: #8a5a34;
+  box-shadow: 0 0 0 2px var(--soil);
+}
+[data-world='strata'] .marks i.right {
+  background: var(--good);
+}
+[data-world='strata'] .marks i.wrong {
+  background: #000;
+}
+[data-world='strata'] .marks i.now {
+  outline: 3px solid var(--accent);
+}
+[data-world='strata'] .timer {
+  height: 12px;
+  border-radius: 0;
+  background: var(--soil);
+}
+[data-world='strata'] .timer i {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, #c99a1e 10px 12px);
+}
+[data-world='strata'] .avatar {
+  border-radius: 0;
+  box-shadow: 0 0 0 2px var(--soil);
+}
+[data-world='strata'] .meter i {
+  border-radius: 0;
+}
+[data-world='strata'] .offline {
+  border-radius: 0;
+}
+
+/* ======================== Hindsight: an eye test ======================== */
+:root[data-world='hindsight'] {
+  color-scheme: light;
+  --bg: #f6f5f0;
+  --bg-2: #eeece4;
+  --panel: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: #dcd9ce;
+  --accent: #111111;
+  --accent-ink: #ffffff;
+  --red: #d7263d;
+  --green: #1b9e5a;
+  --good: var(--green);
+  --bad: var(--red);
+  --shadow: none;
+  --cat-history: #a0521d;
+  --cat-sports: #1b7a46;
+  --cat-screen: #6a3fc1;
+  --cat-reality: #c22f72;
+  --cat-tabloids: #9a6a00;
+  --cat-science: #1d6fb8;
+  --cat-israel: #2149b5;
+  --radius: 12px;
+  font-family: 'Heebo', system-ui, sans-serif;
+}
+:root[data-world='hindsight'] body {
+  background: var(--bg);
+}
+/* The mark: an eye chart's E. */
+[data-world='hindsight'] .logo {
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+[data-world='hindsight'] .logo-mark {
+  transform: none;
+  background: #111;
+  border-radius: 6px;
+  padding: 2px 10px;
+}
+[data-world='hindsight'] .logo-mark i {
+  display: none;
+}
+[data-world='hindsight'] .logo-mark::before {
+  content: 'E';
+  color: #fff;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.2;
+}
+[data-world='hindsight'] .logo.small .logo-mark::before {
+  font-size: 16px;
+}
+[data-world='hindsight'] .slogan {
+  margin: -4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+[data-world='hindsight'] .btn {
+  border-radius: 999px;
+  border: 2px solid #111;
+  background: #fff;
+  font-weight: 800;
+}
+[data-world='hindsight'] .btn.primary {
+  background: #111;
+  color: #fff;
+  box-shadow: none;
+}
+[data-world='hindsight'] .btn.link {
+  border: 0;
+  background: none;
+}
+[data-world='hindsight'] :is(.panel, .rules, .code-card, .score, .standings li) {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+[data-world='hindsight'] .field {
+  border: 2px solid #111;
+  border-radius: 12px;
+}
+[data-world='hindsight'] :is(.code, .big-score, .winner h1, .daily-title, .status, .card-year) {
+  font-weight: 900;
+}
+[data-world='hindsight'] .code {
+  letter-spacing: 0.3em;
+}
+[data-world='hindsight'] .big-score {
+  font-size: 96px;
+  letter-spacing: 0.02em;
+}
+/* The daily test: the duochrome card, red on one side and green on the other. */
+[data-world='hindsight'] .daily-card {
+  background: linear-gradient(90deg, var(--red) 50%, var(--green) 50%);
+  color: #fff;
+  border-radius: 18px;
+}
+[data-world='hindsight'] .daily-card .muted {
+  color: #fff;
+}
+[data-world='hindsight'] .daily-card .btn.primary {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+[data-world='hindsight'] .daily-badge {
+  background: #fff;
+  color: #111;
+}
+[data-world='hindsight'] .gauge {
+  font-weight: 900;
+  font-size: 18px;
+}
+[data-world='hindsight'] .marks i {
+  border-radius: 50%;
+}
+[data-world='hindsight'] .marks i.right {
+  background: var(--green);
+}
+[data-world='hindsight'] .marks i.wrong {
+  background: var(--red);
+}
+[data-world='hindsight'] .marks i.now {
+  outline-color: #111;
+}
+/* Cards are lines of the chart: the higher up, the bigger the type, as on the wall. */
+[data-world='hindsight'] .card {
+  --layer: 0;
+  background: #fff;
+  border: 1.5px solid #111;
+  border-radius: 10px;
+}
+[data-world='hindsight'] .card::before {
+  width: 5px;
+}
+[data-world='hindsight'] .card.placed .card-text {
+  font-size: calc(14px + var(--layer) * 5px);
+}
+[data-world='hindsight'] .card.placed .card-year {
+  font-size: calc(20px + var(--layer) * 8px);
+}
+[data-world='hindsight'] .card.hand {
+  border: 2.5px solid #111;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 10%);
+}
+[data-world='hindsight'] .card.hand .card-text {
+  font-size: 24px;
+  font-weight: 800;
+}
+[data-world='hindsight'] .card.hand .card-year {
+  font-size: 46px;
+}
+/* Out of focus until it's read. */
+[data-world='hindsight'] .card.hand:not(.flip) .card-photo img {
+  filter: blur(9px);
+  transform: scale(1.04);
+}
+[data-world='hindsight'] .card.hand.flip.right {
+  border-color: var(--green);
+  animation: focus 0.6s ease-out;
+}
+[data-world='hindsight'] .card.hand.flip.right .card-photo img {
+  animation: focus 0.7s ease-out;
+}
+@keyframes focus {
+  from {
+    filter: blur(9px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+/* Wrong: double vision, red and green, like the eye doctor's duochrome test. */
+[data-world='hindsight'] .card.hand.flip.wrong {
+  border-color: var(--red);
+  animation: double 0.8s ease-out;
+}
+[data-world='hindsight'] .card.hand.flip.wrong :is(.card-text, .card-year) {
+  text-shadow:
+    -3px 0 rgb(215 38 61 / 55%),
+    3px 0 rgb(27 158 90 / 55%);
+}
+@keyframes double {
+  0% {
+    filter: blur(0);
+  }
+  30% {
+    filter: blur(3px);
+    transform: translateX(-4px);
+  }
+  60% {
+    filter: blur(1.5px);
+    transform: translateX(3px);
+  }
+  100% {
+    filter: blur(0);
+    transform: none;
+  }
+}
+[data-world='hindsight'] .card.ghost {
+  border: 2px dashed #111;
+  background: #fff;
+}
+[data-world='hindsight'] .card.ghost.wrong :is(.card-text, .card-year) {
+  text-shadow:
+    -2px 0 rgb(215 38 61 / 55%),
+    2px 0 rgb(27 158 90 / 55%);
+}
+[data-world='hindsight'] .card.kept {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(27 158 90 / 25%);
+}
+[data-world='hindsight'] .status.good {
+  color: var(--green);
+}
+[data-world='hindsight'] .status.bad {
+  color: var(--red);
+}
+[data-world='hindsight'] .score.turn {
+  border-color: #111;
+  border-width: 2px;
+}
+[data-world='hindsight'] .meter i,
+[data-world='hindsight'] .timer i {
+  background: #111;
+}
+[data-world='hindsight'] .chip.on {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ---- In both worlds ---- */
+/* The big card's color band runs across its top. */
+[data-world] .card.hand::before {
+  width: auto;
+}
+/* Until there's something to do, the main button is only a hint. */
+[data-world] .btn.primary:disabled {
+  opacity: 1;
+  background: var(--panel);
+  color: var(--muted);
+  border-style: dashed;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-world] .card.hand,
+  [data-world] .card.hand .card-photo img {
+    animation: none !important;
+  }
+}
+
+/* ===================== The journey down (journey.ts) ===================== */
+:root.journeying body {
+  background: transparent;
+}
+:root.journeying .screen {
+  padding-inline-end: 46px;
+}
+:root {
+  --move: 1.1s cubic-bezier(0.6, 0, 0.2, 1.08);
+}
+.journey-scene {
+  --band: 62vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateY(calc(var(--step, 0) * -1 * var(--band)));
+  transition: transform var(--move);
+  will-change: transform;
+}
+.journey-scene .band {
+  position: relative;
+  height: var(--band);
+}
+/* The last band runs on past the bottom of the screen. */
+.journey-scene .band:last-child {
+  height: calc(var(--band) + 100vh);
+}
+:root.journey-still :is(.journey-scene, .journey-rail .marker, .journey-rail .rope) {
+  transition: none;
+}
+/* The screen just left slides up and away, and the next comes up from below, faster than the ground behind. */
+#app.arriving {
+  animation: arrive var(--move);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(78vh);
+  }
+}
+.leaving {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: leave var(--move) forwards;
+}
+@keyframes leave {
+  to {
+    transform: translateY(-78vh);
+    opacity: 0;
+  }
+}
+
+/* ---- Strata: the eras of the ground, from topsoil to treasure ---- */
+.journey-scene.strata .band {
+  background-image: radial-gradient(rgb(0 0 0 / 20%) 2px, transparent 2px), radial-gradient(rgb(255 230 190 / 8%) 2px, transparent 2px);
+  background-size:
+    24px 24px,
+    24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+  border-top: 6px solid rgb(0 0 0 / 22%);
+}
+.journey-scene.strata .era-0 {
+  background-color: #9b6b40;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(60 35 15 / 35%) 46px 50px),
+    radial-gradient(rgb(0 0 0 / 20%) 2px, transparent 2px);
+  background-size:
+    100% 45%,
+    24px 24px;
+  background-repeat: no-repeat, repeat;
+  border-top: 10px solid #4caf50;
+}
+.journey-scene.strata .era-1 {
+  background-color: #8a5a34;
+}
+.journey-scene.strata .era-2 {
+  background-color: #93502e;
+  background-image:
+    linear-gradient(transparent 46%, #7c7c7c 46% 53%, #4f4f4f 53% 57%, transparent 57%),
+    radial-gradient(rgb(0 0 0 / 20%) 2px, transparent 2px);
+  background-size:
+    100% 100%,
+    24px 24px;
+}
+.journey-scene.strata .era-3 {
+  background-color: #7a3b2e;
+  background-image:
+    repeating-linear-gradient(0deg, #4f241b 0 4px, transparent 4px 28px),
+    repeating-linear-gradient(90deg, #4f241b 0 4px, transparent 4px 56px);
+  background-size: auto;
+}
+.journey-scene.strata .era-4 {
+  background-color: #5c4b3c;
+  background-image: radial-gradient(circle, #806b57 0 14px, transparent 15px);
+  background-size: 40px 34px;
+}
+.journey-scene.strata .era-5 {
+  background-color: #5e3f27;
+  background-image: repeating-linear-gradient(170deg, transparent 0 30px, rgb(20 10 5 / 40%) 30px 36px);
+  background-size: auto;
+}
+.journey-scene.strata .era-6 {
+  /* Roman terracotta, broken here and there by a darker shard. */
+  background-color: #94674a;
+  background-image:
+    radial-gradient(ellipse 10px 4px, #6e4430 98%, transparent) 0 0 / 70px 46px,
+    radial-gradient(rgb(0 0 0 / 18%) 2px, transparent 2px) 12px 12px / 24px 24px;
+}
+.journey-scene.strata .era-7 {
+  background-color: #a8834f;
+  background-image: repeating-linear-gradient(0deg, transparent 0 14px, rgb(110 75 35 / 40%) 14px 18px);
+  background-size: auto;
+}
+.journey-scene.strata .era-8 {
+  background-color: #857b6a;
+}
+.journey-scene.strata .era-9 {
+  background-color: #4f4039;
+}
+.journey-scene.strata .era-10 {
+  background-color: #382c26;
+}
+.journey-scene.strata .era-11 {
+  background-color: #211812;
+  background-image:
+    linear-gradient(120deg, transparent 44%, #d4a017 45% 47%, transparent 48%),
+    linear-gradient(60deg, transparent 60%, #d4a017 61% 62%, transparent 63%),
+    radial-gradient(rgb(255 210 80 / 25%) 2px, transparent 2px);
+  background-size:
+    100% 40%,
+    100% 60%,
+    24px 24px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+/* Something buried in each era, peeking out at the side. */
+.journey-scene.strata .sprite {
+  position: absolute;
+  top: 38%;
+  font-size: 30px;
+  font-style: normal;
+  inset-inline-start: 2%;
+}
+.journey-scene.strata .band:nth-child(even) .sprite {
+  inset-inline-start: auto;
+  inset-inline-end: 9%;
+  top: 62%;
+}
+.journey-scene.strata .era-0 .sprite::before {
+  content: '🪱';
+}
+.journey-scene.strata .era-1 .sprite::before {
+  content: '🥫';
+}
+.journey-scene.strata .era-2 .sprite::before {
+  content: '🔧';
+}
+.journey-scene.strata .era-3 .sprite::before {
+  content: '🗝️';
+}
+.journey-scene.strata .era-4 .sprite::before {
+  content: '🪙';
+}
+.journey-scene.strata .era-5 .sprite::before {
+  content: '⚔️';
+}
+.journey-scene.strata .era-6 .sprite::before {
+  content: '🏺';
+}
+.journey-scene.strata .era-7 .sprite::before {
+  content: '🗿';
+}
+.journey-scene.strata .era-8 .sprite::before {
+  content: '🐚';
+}
+.journey-scene.strata .era-9 .sprite::before {
+  content: '🦴';
+}
+.journey-scene.strata .era-10 .sprite::before {
+  content: '💎';
+}
+.journey-scene.strata .era-11 .sprite::before {
+  content: '💰';
+  font-size: 44px;
+}
+
+/* ---- Hindsight: down the chart, a line smaller each step ---- */
+.journey-scene.hindsight {
+  background: #f6f5f0;
+}
+.journey-scene.hindsight .band.line {
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid rgb(0 0 0 / 6%);
+}
+.journey-scene.hindsight .band.line b {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--size) * 150px);
+  letter-spacing: 0.22em;
+  color: rgb(17 17 17 / 13%);
+}
+.journey-scene.hindsight .band.line small {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: 12px;
+  font: 800 13px 'Heebo', sans-serif;
+  color: rgb(17 17 17 / 35%);
+  direction: ltr;
+}
+
+/* ---- The rail down the side: where you are, and how each step went ---- */
+.journey-rail {
+  position: fixed;
+  z-index: 5;
+  top: 20vh;
+  bottom: 14vh;
+  inset-inline-end: 8px;
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.journey-rail .slot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-style: normal;
+  font-size: 15px;
+  transition: all 0.4s;
+}
+.journey-rail .marker,
+.journey-rail .rope {
+  position: absolute;
+  left: 50%;
+  transition:
+    top var(--move),
+    height var(--move);
+}
+/* The marker sits on step s (slot s - 1); before the first step it waits above the rail, and after the last below it. */
+.journey-rail .marker {
+  top: calc((var(--step, 0) - 1) * (100% - 26px) / (var(--steps, 10) - 1));
+  width: 34px;
+  height: 30px;
+  margin-left: -17px;
+  margin-top: -2px;
+}
+/* Strata: a pickaxe let down a rope, past the finds and rocks of the steps dug. */
+.journey-rail.strata .slot {
+  background: rgb(0 0 0 / 45%);
+  box-shadow: 0 0 0 2px #1d130c;
+}
+.journey-rail.strata .slot.right {
+  background: #ffd34d;
+}
+.journey-rail.strata .slot.wrong {
+  background: #3d3028;
+}
+.journey-rail.strata .rope {
+  top: -20vh;
+  width: 2px;
+  margin-left: -1px;
+  background: #e8d3a8;
+  box-shadow: 1px 0 0 #6b4a2b;
+  height: calc(20vh + (var(--step, 0) - 1) * (100% - 26px) / (var(--steps, 10) - 1) + 2px);
+}
+.journey-rail.strata .marker::before {
+  content: '⛏';
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 22px;
+  filter: drop-shadow(2px 2px 0 #1d130c);
+}
+/* Hindsight: the chart's letters, read right (green) or blurry (red), with the red reading frame on the line now. */
+.journey-rail.hindsight .slot {
+  font: 900 16px 'Heebo', sans-serif;
+  color: rgb(17 17 17 / 25%);
+}
+.journey-rail.hindsight .slot.right {
+  color: #1b9e5a;
+}
+.journey-rail.hindsight .slot.wrong {
+  color: #d7263d;
+  filter: blur(1.2px);
+}
+.journey-rail.hindsight .slot.now {
+  color: #111;
+}
+.journey-rail.hindsight .rope {
+  display: none;
+}
+.journey-rail.hindsight .marker {
+  border: 3px solid #d7263d;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-scene,
+  .journey-rail .marker,
+  .journey-rail .rope {
+    transition: none;
+  }
+}
+
+/* ====================== Throwback: a feed scrolled back in time ====================== */
+/*
+ * The app ages as the feed goes back (data-era, set by journey.ts): "now" is
+ * a sleek dark app; "early" the blue-and-white social network of 2008; "web"
+ * a 1998 home page; and "print" the newspaper. The tokens change with the era,
+ * and so does everything drawn from them.
+ */
+:root[data-world='throwback'] {
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --bg-2: #15151d;
+  --panel: #16161e;
+  --ink: #f5f5f7;
+  --muted: #9a9aa6;
+  --line: #2a2a36;
+  --accent: #ff2d6f;
+  --accent-ink: #fff;
+  --good: #ff2d6f;
+  --bad: #8a8a96;
+  --shadow: none;
+  --radius: 18px;
+  --gram: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7);
+  --cat-history: #ffb340;
+  --cat-sports: #30d158;
+  --cat-screen: #bf5af2;
+  --cat-reality: #ff375f;
+  --cat-tabloids: #ffd60a;
+  --cat-science: #64d2ff;
+  --cat-israel: #5e8bff;
+  /* A flick of the feed: it shoots off and coasts to a stop. */
+  --move: 1.25s cubic-bezier(0.12, 0.8, 0.2, 1);
+  font-family: 'Heebo', system-ui, sans-serif;
+}
+:root[data-world='throwback'][data-era='early'] {
+  color-scheme: light;
+  --bg: #e9ebee;
+  --bg-2: #dfe3ee;
+  --panel: #ffffff;
+  --ink: #1d2129;
+  --muted: #606770;
+  --line: #dddfe2;
+  --accent: #3b5998;
+  --accent-ink: #fff;
+  --good: #3b5998;
+  --bad: #90949c;
+  --radius: 3px;
+  font-family: 'Lucida Grande', Tahoma, Verdana, 'Heebo', sans-serif;
+}
+:root[data-world='throwback'][data-era='web'] {
+  color-scheme: light;
+  --bg: #000033;
+  --bg-2: #000066;
+  --panel: #c0c0c0;
+  --ink: #000000;
+  --muted: #333333;
+  --line: #808080;
+  --accent: #0000ee;
+  --accent-ink: #fff;
+  --good: #008000;
+  --bad: #ff0000;
+  --radius: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+:root[data-world='throwback'][data-era='print'] {
+  color-scheme: light;
+  --bg: #ece5d5;
+  --bg-2: #e2d9c4;
+  --panel: #f4efe3;
+  --ink: #1a1a1a;
+  --muted: #555;
+  --line: #1a1a1a;
+  --accent: #1a1a1a;
+  --accent-ink: #f4efe3;
+  --good: #1a1a1a;
+  --bad: #8b1a1a;
+  --radius: 0;
+  font-family: Georgia, 'Times New Roman', 'Frank Ruhl Libre', serif;
+}
+[data-world='throwback'] .logo {
+  font-weight: 900;
+}
+[data-world='throwback'] .logo-mark {
+  transform: none;
+  border-radius: 12px;
+  background: var(--gram);
+  padding: 4px 10px;
+}
+[data-world='throwback'] .logo-mark i {
+  display: none;
+}
+[data-world='throwback'] .logo-mark::before {
+  content: '#';
+  color: #fff;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1.2;
+}
+[data-world='throwback'] .logo.small .logo-mark::before {
+  font-size: 15px;
+}
+[data-world='throwback'] .slogan {
+  margin: -4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+[data-world='throwback'] .btn {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 700;
+}
+[data-world='throwback'] .btn.primary {
+  border: 0;
+  background: var(--gram);
+  color: #fff;
+  box-shadow: none;
+}
+[data-world='throwback'] .btn.link {
+  border: 0;
+  background: none;
+}
+[data-world='throwback'] :is(.panel, .rules, .code-card, .score, .standings li) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+[data-world='throwback'] .daily-card {
+  background: var(--gram);
+  color: #fff;
+  border-radius: 22px;
+}
+[data-world='throwback'] .daily-card .muted {
+  color: rgb(255 255 255 / 92%);
+}
+[data-world='throwback'] .daily-card .btn.primary {
+  background: #fff;
+  color: #111;
+}
+[data-world='throwback'] .daily-badge::before {
+  content: '';
+}
+[data-world='throwback'] .gauge {
+  font-weight: 800;
+  color: var(--muted);
+}
+[data-world='throwback'] .status.good {
+  color: var(--accent);
+}
+[data-world='throwback'] .big-score {
+  font-weight: 900;
+}
+
+/* ---- Posts ---- */
+[data-world='throwback'] .card {
+  row-gap: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+[data-world='throwback'] .card::before,
+[data-world='throwback'] .card-cat {
+  display: none;
+}
+/* The account takes the place of the category label. */
+[data-world='throwback'] .post-head {
+  grid-area: cat;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+[data-world='throwback'] .post-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  background: var(--panel);
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 4px var(--c);
+}
+[data-world='throwback'] .post-handle {
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-world='throwback'] .card-text {
+  font-weight: 500;
+}
+[data-world='throwback'] .card-year {
+  grid-area: year;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+[data-world='throwback'] .card-thumb {
+  border-radius: 8px;
+  width: 52px;
+  height: 52px;
+}
+/* The post in hand: a photo post, likes to come. */
+[data-world='throwback'] .card.hand {
+  grid-template-columns: 1fr;
+  grid-template-areas: 'cat' 'photo' 'text' 'year' 'credit';
+  text-align: start;
+  padding: 12px 14px 14px;
+  border-width: 1px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 30%);
+}
+[data-world='throwback'] .card.hand.has-photo .card-photo {
+  margin: 4px -14px 0;
+  width: calc(100% + 28px);
+  height: 240px;
+}
+[data-world='throwback'] .card.hand .card-text {
+  font-size: 20px;
+  font-weight: 700;
+}
+[data-world='throwback'] .card.hand .card-year {
+  font-size: 30px;
+  color: var(--ink);
+}
+/* Liked: the double-tap heart. */
+[data-world='throwback'] .card.hand.flip.right::after {
+  content: '❤️';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 110px;
+  pointer-events: none;
+  animation: like 0.9s ease-out forwards;
+}
+@keyframes like {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.95);
+  }
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+/* Deleted: the post greys out and the bin takes its place. */
+[data-world='throwback'] .card.hand.flip.wrong {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+[data-world='throwback'] .card.hand.flip.wrong::after {
+  content: '🗑️';
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  font-size: 34px;
+  animation: pop 0.4s ease-out;
+}
+[data-world='throwback'] .card.ghost {
+  border: 2px dashed var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+[data-world='throwback'] .card.ghost.wrong {
+  border-color: var(--bad);
+  filter: grayscale(1);
+}
+[data-world='throwback'] .card.kept {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.burst.glyphs i {
+  width: auto;
+  height: auto;
+  background: none !important;
+  font-size: 26px;
+  font-style: normal;
+}
+
+/* ---- 2008: the blue-and-white social network ---- */
+[data-world='throwback'][data-era='early'] .screen > .bar:first-child {
+  margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 4px;
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  background: #3b5998;
+  color: #fff;
+}
+[data-world='throwback'][data-era='early'] .screen > .bar:first-child .btn {
+  background: #4e69a2;
+  border-color: #29487d;
+  color: #fff;
+}
+[data-world='throwback'][data-era='early'] .btn {
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+}
+[data-world='throwback'][data-era='early'] .btn.primary {
+  background: #4267b2;
+  border: 1px solid #29487d;
+}
+[data-world='throwback'][data-era='early'] .btn.big {
+  font-size: 15px;
+}
+[data-world='throwback'][data-era='early'] .post-avatar {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #dddfe2;
+}
+[data-world='throwback'][data-era='early'] .post-handle {
+  color: #365899;
+}
+[data-world='throwback'][data-era='early'] .card.hand {
+  box-shadow: none;
+}
+/* ---- 1998: a home page ---- */
+[data-world='throwback'][data-era='web'] :is(.status, .panel-title, .big-score, .winner h1, .gauge) {
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+}
+[data-world='throwback'][data-era='web'] :is(.status, .gauge, .winner, .muted) {
+  color: #ffff00;
+  text-shadow: 1px 1px 0 #000;
+}
+[data-world='throwback'][data-era='web'] .logo {
+  color: #00ff00;
+}
+[data-world='throwback'][data-era='web'] :is(.btn, .panel, .card, .score, .standings li, .field) {
+  border-radius: 0;
+  border: 2px outset #dfdfdf;
+  box-shadow: none;
+}
+[data-world='throwback'][data-era='web'] .btn {
+  background: #c0c0c0;
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+[data-world='throwback'][data-era='web'] .btn:active:not(:disabled) {
+  border-style: inset;
+}
+[data-world='throwback'][data-era='web'] .btn.primary {
+  background: #c0c0c0;
+  color: #0000ee;
+  text-decoration: underline;
+}
+[data-world='throwback'][data-era='web'] .card {
+  background: #fff;
+}
+[data-world='throwback'][data-era='web'] .post-avatar {
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-world='throwback'][data-era='web'] .post-handle {
+  color: #0000ee;
+  text-decoration: underline;
+}
+[data-world='throwback'][data-era='web'] .card-photo img,
+[data-world='throwback'][data-era='web'] .card-thumb {
+  image-rendering: pixelated;
+}
+/* ---- The newspaper ---- */
+[data-world='throwback'][data-era='print'] :is(.btn, .panel, .card, .score, .standings li) {
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-world='throwback'][data-era='print'] .btn {
+  border: 1.5px solid #1a1a1a;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+[data-world='throwback'][data-era='print'] .btn.primary {
+  background: #1a1a1a;
+  color: #f4efe3;
+}
+[data-world='throwback'][data-era='print'] .card {
+  border: 1px solid #1a1a1a;
+}
+[data-world='throwback'][data-era='print'] :is(.card-photo img, .card-thumb) {
+  filter: grayscale(1) contrast(1.1);
+}
+[data-world='throwback'][data-era='print'] .post-avatar {
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #1a1a1a;
+  filter: grayscale(1);
+}
+[data-world='throwback'][data-era='print'] :is(.status, .big-score, .winner h1) {
+  font-weight: 900;
+  font-family: Georgia, serif;
+}
+
+/* ---- The feed behind everything, from now back to the newspapers ---- */
+.journey-scene.throwback .band.feed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-start: 4px;
+  border-top: 1px solid rgb(127 127 127 / 18%);
+}
+.journey-scene.throwback .band.feed .app {
+  font-style: normal;
+  font-size: 30px;
+  opacity: 0.55;
+  writing-mode: horizontal-tb;
+}
+.journey-scene.throwback .band.now {
+  background: linear-gradient(180deg, #0b0b10, #14101c);
+  color: #fff;
+}
+.journey-scene.throwback .band.early {
+  background: #e9ebee;
+  color: #3b5998;
+}
+.journey-scene.throwback .band.web {
+  background:
+    radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 40px 40px,
+    radial-gradient(#ffff99 1px, transparent 1.5px) 20px 20px / 60px 60px,
+    #000033;
+  color: #00ff00;
+}
+.journey-scene.throwback .band.print {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 7px, rgb(26 26 26 / 7%) 7px 8px),
+    #ece5d5;
+  color: #1a1a1a;
+}
+
+/* ---- The rail: a scrollbar, with a like or a bin at each post passed ---- */
+.journey-rail.throwback .rope {
+  display: block;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: rgb(127 127 127 / 25%);
+}
+.journey-rail.throwback .marker {
+  width: 8px;
+  height: 46px;
+  margin-left: -4px;
+  margin-top: -10px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.journey-rail.throwback .slot {
+  position: relative;
+  left: -14px;
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+}
+
+/* ---- Its tile on the first screen: a phone's feed, aging post by post ---- */
+.world-tile.throwback {
+  background: #0b0b10;
+  color: #fff;
+  font-family: 'Heebo', system-ui, sans-serif;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 2px #2a2a36;
+}
+.world-tile.throwback .world-name {
+  font-weight: 900;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.world-tile.throwback .world-play {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7);
+  color: #fff;
+  border-radius: 999px;
+}
+.art.feed {
+  display: grid;
+  place-items: center;
+  padding-top: 14px;
+  height: 170px;
+}
+.art.feed .phone {
+  width: 170px;
+  height: 156px;
+  overflow: hidden;
+  border: 3px solid #3a3a46;
+  border-radius: 18px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #15151d;
+}
+.mini-post {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  font-style: normal;
+}
+.mini-post b {
+  font-size: 13px;
+}
+.mini-post span {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.mini-post em {
+  font-style: normal;
+  font-size: 11px;
+}
+.mini-post.now {
+  background: #22222c;
+  color: #fff;
+}
+.mini-post.early {
+  background: #fff;
+  color: #3b5998;
+  border-radius: 2px;
+}
+.mini-post.web {
+  background: #c0c0c0;
+  color: #0000ee;
+  border-radius: 0;
+  border: 2px outset #dfdfdf;
+}
+.mini-post.print {
+  background: #ece5d5;
+  color: #1a1a1a;
+  border-radius: 0;
+}
+
+/* ---- Throwback's tile: play through every era, or stay in one ---- */
+div.world-tile {
+  cursor: default;
+}
+div.world-tile:active {
+  transform: none;
+}
+div.world-tile .world-play {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.look-title {
+  margin-top: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: #a0a0ad;
+}
+.looks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 10px;
+}
+.look-option {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 5px;
+  border: 1px solid #2a2a36;
+  border-radius: 12px;
+  background: #15151d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.look-option:active {
+  transform: scale(0.96);
+}
+.look-option.on {
+  border-color: #ee2a7b;
+  box-shadow: 0 0 0 2px #ee2a7b;
+}
+.look-option .mini-post {
+  padding: 6px 4px;
+}
+.look-name {
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---- The daily card and the words on the page, in each era ---- */
+[data-world='throwback'][data-era='early'] .daily-card {
+  background: #3b5998;
+  border-radius: 3px;
+}
+[data-world='throwback'][data-era='early'] .daily-card .btn.primary {
+  background: #fff;
+  color: #3b5998;
+  border: 1px solid #29487d;
+}
+[data-world='throwback'][data-era='web'] .daily-card {
+  background: #000080;
+  border: 3px ridge #c0c0c0;
+  border-radius: 0;
+}
+[data-world='throwback'][data-era='web'] .daily-card .muted {
+  color: #ffff00;
+}
+[data-world='throwback'][data-era='web'] .screen > :is(.tagline, .slogan, .error, .btn.link) {
+  color: #ffff00;
+  text-shadow: 1px 1px 0 #000;
+}
+[data-world='throwback'][data-era='web'] .screen > .slogan {
+  color: #00ff00;
+  font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+}
+[data-world='throwback'][data-era='print'] .daily-card {
+  background: #1a1a1a;
+  color: #f4efe3;
+  border-radius: 0;
+}
+[data-world='throwback'][data-era='print'] .daily-card .muted {
+  color: #e2d9c4;
+}
+[data-world='throwback'][data-era='print'] .daily-card .btn.primary {
+  background: #f4efe3;
+  color: #1a1a1a;
+}
+
+/* =================== Fitting the phone (and the right thumb) =================== */
+/*
+ * During a turn the play screen is exactly the screen's height: the card in
+ * play on top, and the timeline taking the rest. The timeline's cards are
+ * compact, tighter as it fills, and it scrolls on its own only if it must.
+ * Years sit on the left, in Hebrew too, where a right thumb dragging a card
+ * doesn't hide them.
+ */
+[data-world] .screen.play {
+  height: 100dvh;
+  overflow: hidden;
+  gap: 8px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+[data-world] .screen.play > * {
+  flex: 0 0 auto;
+}
+[data-world] .screen.play > .timeline-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 4px;
+}
+[data-world] .screen.play .timeline-panel .panel-title {
+  margin: 0 6px 2px;
+}
+[data-world] .screen.play .timeline {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 5px;
+  padding: 6px;
+}
+[data-world] .screen.play .stage {
+  gap: 6px;
+}
+[data-world] .screen.play .status {
+  font-size: 16px;
+  min-height: 0;
+}
+[data-world] .screen.play .actions {
+  position: static;
+  padding: 0;
+  background: none;
+}
+[data-world] .screen.play .drag-hint {
+  font-size: 13px;
+}
+[data-world] .screen.play .card.hand {
+  row-gap: 4px;
+  padding-block: 12px 10px;
+}
+[data-world] .screen.play .card.hand .card-text {
+  font-size: clamp(16px, 2.4dvh, 21px);
+}
+[data-world] .screen.play .card.hand .card-year {
+  font-size: clamp(22px, 3.6dvh, 34px);
+}
+[data-world] .screen.play .card.hand .card-photo {
+  height: clamp(80px, 17dvh, 180px);
+}
+/* While a card is held, the card in play shrinks away to leave the timeline the room. */
+[data-world] body.dragging .screen.play .card.hand.draggable {
+  max-height: 44px;
+}
+
+/* ---- Timeline cards: the year on the left, the words, a small photo ---- */
+[data-world] .timeline .card:not(.hand) {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'year cat thumb' 'year text thumb';
+  column-gap: 12px;
+  row-gap: 1px;
+  align-items: center;
+  padding-block: 7px;
+}
+/* In Hebrew the grid runs right to left, so the year goes last to land on the left. */
+[dir='rtl'][data-world] .timeline .card:not(.hand) {
+  grid-template-areas: 'thumb cat year' 'thumb text year';
+}
+[data-world] .timeline .card:not(.hand) .card-year {
+  min-width: 2.6em;
+  text-align: center;
+  font-size: 19px;
+}
+[data-world] .timeline .card:not(.hand) .card-text {
+  font-size: 14px;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+[data-world] .timeline .card:not(.hand) .card-cat {
+  font-size: 10px;
+}
+[data-world] .timeline .card-thumb {
+  width: 34px;
+  height: 34px;
+}
+/* Fuller: one line each, and no category. */
+[data-world] .timeline.dense .card:not(.hand) {
+  padding-block: 5px;
+  grid-template-areas: 'year text thumb';
+}
+[dir='rtl'][data-world] .timeline.dense .card:not(.hand) {
+  grid-template-areas: 'thumb text year';
+}
+[data-world] .timeline.dense .card:not(.hand) .card-cat {
+  display: none;
+}
+[data-world] .timeline.dense .card:not(.hand) .card-text {
+  -webkit-line-clamp: 1;
+  font-size: 13.5px;
+}
+[data-world] .timeline.dense .card-thumb {
+  width: 26px;
+  height: 26px;
+}
+[data-world] .timeline.denser .card:not(.hand) {
+  padding-block: 3px;
+}
+[data-world] .timeline.denser .card:not(.hand) .card-year {
+  font-size: 16px;
+}
+[data-world] .timeline.denser .card:not(.hand) .card-text {
+  font-size: 13px;
+}
+[data-world] .timeline.denser .card-thumb {
+  display: none;
+}
+[data-world] .timeline .axis {
+  font-size: 10px;
+}
+/* Hindsight's chart lines still shrink down the chart, but gently. */
+[data-world='hindsight'] .timeline .card.placed .card-text {
+  font-size: calc(13px + var(--layer) * 2px);
+}
+[data-world='hindsight'] .timeline .card.placed .card-year {
+  font-size: calc(16px + var(--layer) * 5px);
+}
+/* Strata's slabs are tighter, and their pixel year smaller. */
+[data-world='strata'] .timeline .card:not(.hand) {
+  margin: 2px 4px;
+}
+[data-world='strata'] .timeline .card:not(.hand) .card-year {
+  font-size: 12px;
+}
+/* Throwback's feed posts: just the account, the words and the year. */
+[data-world='throwback'] .timeline .post-avatar {
+  display: none;
+}
+[data-world='throwback'] .timeline .post-handle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+[data-world='throwback'] .timeline .card:not(.hand) .card-year {
+  color: var(--ink);
+}
+.journey-scene.throwback .band.feed .app {
+  display: none;
+}
+/* Cards never squash: when there isn't room, the timeline scrolls instead. */
+[data-world] .screen.play .timeline > * {
+  flex-shrink: 0;
+}
+/* A full timeline takes room from the photo of the card in play. */
+[data-world] .screen.play:has(.timeline.dense) .card.hand .card-photo {
+  height: clamp(64px, 11dvh, 130px);
+}
+[data-world] .screen.play:has(.timeline.denser) .card.hand .card-photo {
+  height: clamp(56px, 9dvh, 110px);
+}
+[data-world] .timeline.dense .post-head {
+  display: none;
+}
+[data-world] .screen.play .timeline.denser {
+  gap: 3px;
+}
+[data-world] .timeline.denser .card:not(.hand) {
+  padding-block: 2px;
+}
+[data-world] .timeline.denser .card:not(.hand) .card-text {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+[data-world] .timeline.denser .card:not(.hand) .card-year {
+  font-size: 15px;
+}
+[data-world='strata'] .timeline.denser .card:not(.hand) .card-year {
+  font-size: 11px;
+}
+[data-world='hindsight'] .timeline.denser .card.placed .card-year {
+  font-size: calc(14px + var(--layer) * 3px);
+}

@@ -1,0 +1,977 @@
+{
+  "Magna_Carta": {
+    "file": "a7aaffb3c9e9.jpg",
+    "credit": "Original authors were the barons and King John of England. Uploaded by Earthsoun · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg"
+  },
+  "Mayflower": {
+    "file": "815162440f36.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Copyrighted_and_Published_by_A_S_Burbank,_The_Mayflower_at_Sea_(NBY_21340).jpg"
+  },
+  "Storming_of_the_Bastille": {
+    "file": "c3953a802799.jpg",
+    "credit": "Unidentified painter · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Prise_de_la_Bastille.jpg"
+  },
+  "Coronation_of_Napoleon": {
+    "file": "9eb928981c6c.jpg",
+    "credit": "Jacques-Louis David / Georges Rouget · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg"
+  },
+  "Battle_of_Waterloo": {
+    "file": "3a5c0c28e948.jpg",
+    "credit": "William Sadler · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG"
+  },
+  "Assassination_of_Abraham_Lincoln": {
+    "file": "1edff976d0f1.jpg",
+    "credit": "Adam Cuerden · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Lincoln_assassination_slide_c1900_-_Restoration.jpg"
+  },
+  "Statue_of_Liberty": {
+    "file": "fa71a4c585a9.jpg",
+    "credit": "AskALotl · CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+  },
+  "Sinking_of_the_Titanic": {
+    "file": "33dc54e3b6fd.jpg",
+    "credit": "Willy Stöwer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:St%C3%B6wer_Titanic.jpg"
+  },
+  "Spanish_flu": {
+    "file": "03eccadee043.jpg",
+    "credit": "Otis Historical Archives, National Museum of Health and Medicine · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Emergency_hospital_during_Influenza_epidemic,_Camp_Funston,_Kansas_-_NCP_1603.jpg"
+  },
+  "Prohibition_in_the_United_States": {
+    "file": "5fe48342c591.jpg",
+    "credit": "Unknown author or not provided · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Detroit_police_inspecting_equipment_found_in_a_clandestine_underground_brewery_during_the_prohibition_era_-_NARA_-_541928.jpg"
+  },
+  "Wall_Street_crash_of_1929": {
+    "file": "13c0a891b503.jpg",
+    "credit": "US-gov · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg"
+  },
+  "Hindenburg_disaster": {
+    "file": "81f8ccbd06da.jpg",
+    "credit": "Sam Shere · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Hindenburg_disaster.jpg"
+  },
+  "Attack_on_Pearl_Harbor": {
+    "file": "992fa6211b1f.jpg",
+    "credit": "Imperial Japanese Navy · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg"
+  },
+  "Normandy_landings": {
+    "file": "24980ab7b107.jpg",
+    "credit": "Chief Photographer's Mate (CPHoM) Robert F. Sargent · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"
+  },
+  "Israeli_Declaration_of_Independence": {
+    "file": "822a98d5927e.jpg",
+    "credit": "Rudi Weissenstein · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Declaration_of_State_of_Israel_1948.jpg"
+  },
+  "Coronation_of_Elizabeth_II": {
+    "file": "6fb9458d9791.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_on_her_Coronation_Day.jpg"
+  },
+  "Rosa_Parks": {
+    "file": "e190a3fbb57a.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Rosa_Parks,_November_1956_(cropped).jpg"
+  },
+  "Berlin_Wall": {
+    "file": "a6c39f51937d.jpg",
+    "credit": "Noir · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Berlinermauer.jpg"
+  },
+  "Assassination_of_John_F._Kennedy": {
+    "file": "ed3341e7a443.jpg",
+    "credit": "Walt Cisco, Dallas Morning News · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:JFK_Motorcade_GettyImages-517330536.jpg"
+  },
+  "Woodstock": {
+    "file": "d9464366ec73.jpg",
+    "credit": "Arnold Skolnick · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Woodstock_poster.jpg"
+  },
+  "Fall_of_Saigon": {
+    "file": "b87c4ec9513c.jpg",
+    "credit": "Hubert van Es · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Helicopter_evacuation_of_Saigon_atop_22_Gia_Long_Street.webp"
+  },
+  "Chernobyl_disaster": {
+    "file": "e6e1365a4c3c.jpg",
+    "credit": "IAEA Imagebank · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg"
+  },
+  "Fall_of_the_Berlin_Wall": {
+    "file": "d4c26d6eb81e.jpg",
+    "credit": "Unknown photographer, Reproduction by Lear 21 at English Wikipedia. · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg"
+  },
+  "Oslo_I_Accord": {
+    "file": "9fb27f4312de.jpg",
+    "credit": "Vince Musi / The White House · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Bill_Clinton,_Yitzhak_Rabin,_Yasser_Arafat_at_the_White_House_1993-09-13.jpg"
+  },
+  "Nelson_Mandela": {
+    "file": "b96e999b4f33.jpg",
+    "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg"
+  },
+  "Euro_banknotes": {
+    "file": "9bb11e502630.jpg",
+    "credit": "Bericht · CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
+  },
+  "Hurricane_Katrina": {
+    "file": "5d3e50ae6dc0.jpg",
+    "credit": "NASA · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Katrina_2005-08-28_1700Z.jpg"
+  },
+  "Barack_Obama": {
+    "file": "e98c145e0e8c.jpg",
+    "credit": "Official White House Photo by Pete Souza · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"
+  },
+  "Notre-Dame_de_Paris_fire": {
+    "file": "22d2411c8219.jpg",
+    "credit": "LeLaisserPasserA38 · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Incendie_Notre_Dame_de_Paris.jpg"
+  },
+  "Jesse_Owens": {
+    "file": "5c04f6eba6a3.jpg",
+    "credit": "Acme News Photos · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Jesse_Owens_1936.jpg"
+  },
+  "Jackie_Robinson": {
+    "file": "c1011356a13c.jpg",
+    "credit": "Harry Warnecke / Frank Livia / Robert F. Cranston / William Klein · CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jackie_Robinson,_NPG_97_135.jpg"
+  },
+  "Roger_Bannister": {
+    "file": "582778fb35c9.jpg",
+    "credit": "User:Pruneau · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Roger_Bannister_2.jpg"
+  },
+  "Pelé": {
+    "file": "8383af6f0123.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg"
+  },
+  "Muhammad_Ali_vs._Sonny_Liston": {
+    "file": "0bae324618e6.jpg",
+    "credit": "John Rooney · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_standing_over_Sonny_Liston.jpg"
+  },
+  "1966_FIFA_World_Cup_final": {
+    "file": "233fb7d559d1.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:England_vs_germany_hurst_heads_to_goal.jpg"
+  },
+  "Nadia_Comăneci": {
+    "file": "1c9ea7cb3ec1.jpg",
+    "credit": "Nuță Lucian · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nadia_Com%C4%83neci_at_Sports_Festival_2026.jpg"
+  },
+  "Miracle_on_Ice": {
+    "file": "74ff75af5048.jpg",
+    "credit": "Henry Zbyszynski · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:USA_-_Soviet_Union_1980_match.jpg"
+  },
+  "Michael_Jordan": {
+    "file": "702e1a0c0d27.jpg",
+    "credit": "DOD photo by D. Myles Cullen · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg"
+  },
+  "Michael_Schumacher": {
+    "file": "16b2502ecb92.jpg",
+    "credit": "Original: Aécio Neves – Wellington Pedro/Imprensa MG / Derivative work: F1fans,  · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Schumacher,_September_2005.jpg"
+  },
+  "Zinedine_Zidane": {
+    "file": "e50461b843db.jpg",
+    "credit": "Hadi Abyar · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg"
+  },
+  "Serena_Williams": {
+    "file": "7d4e6e5b6c8b.jpg",
+    "credit": "AndrewHenkelman · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png"
+  },
+  "Roger_Federer": {
+    "file": "ae84f6716661.jpg",
+    "credit": "Tatiana from Moscow, Russia · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Roger_Federer_2015_(cropped).jpg"
+  },
+  "Rafael_Nadal": {
+    "file": "08850f46e4e9.jpg",
+    "credit": "Barcex · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg"
+  },
+  "Michael_Phelps": {
+    "file": "8fb78909a997.jpg",
+    "credit": "Agência Brasil Fotografias · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Phelps_Rio_Olympics_2016.jpg"
+  },
+  "Lewis_Hamilton": {
+    "file": "3e81a16f093f.jpg",
+    "credit": "Picture by Lauren Hurley / No 10 Downing Street · OGL 3",
+    "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_(54566928382)_(cropped).jpg"
+  },
+  "Usain_Bolt": {
+    "file": "fc3cd0a7d7a3.jpg",
+    "credit": "Erik van Leeuwen · GFDL",
+    "page": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_smiling_Berlin_2009.JPG"
+  },
+  "Cristiano_Ronaldo": {
+    "file": "922d9da8a73f.jpg",
+    "credit": "Bryan Berlin · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
+  },
+  "LeBron_James": {
+    "file": "be11b24e893a.jpg",
+    "credit": "Erik Drost · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg"
+  },
+  "Neymar": {
+    "file": "e9cd910e6f54.jpg",
+    "credit": "Bryan Berlin · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
+  },
+  "Tiger_Woods": {
+    "file": "3ee45940a1a8.jpg",
+    "credit": "The White House · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Donald_Trump_hosts_a_reception_honoring_Black_History_Month_(54341713089)_(cropped).jpg"
+  },
+  "Kobe_Bryant": {
+    "file": "808113636122.jpg",
+    "credit": "Keith Allison · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_Dec_2014.jpg"
+  },
+  "Novak_Djokovic": {
+    "file": "e8b32abdd363.jpg",
+    "credit": "Andymiah · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_(cropped).jpg"
+  },
+  "Lionel_Messi": {
+    "file": "4579e8641a40.jpg",
+    "credit": "Bryan Berlin · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+  },
+  "Tom_Brady": {
+    "file": "a6e57d23e245.jpg",
+    "credit": "Barcex · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Tom_Brady_-_240422_191334_(cropped)_(cropped).jpg"
+  },
+  "The_Jazz_Singer": {
+    "file": "e52fcef2a4c6.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Jazz_Singer_1927_Poster.jpg"
+  },
+  "Steamboat_Willie": {
+    "file": "24e412020515.jpg",
+    "credit": "Walt Disney / Ub Iwerks · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Steamboat_Willie_1928_Poster.png"
+  },
+  "Judy_Garland": {
+    "file": "7b0e530e49b7.jpg",
+    "credit": "Eric Carpenter for en:Metro-Goldwyn-Mayer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Judy_Garland_publicity_photo.png"
+  },
+  "Humphrey_Bogart": {
+    "file": "79f42a6c4265.jpg",
+    "credit": "Elmer Fryer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Humphrey_Bogart_by_Elmer_Fryer_(cropped).jpg"
+  },
+  "I_Love_Lucy": {
+    "file": "369e8449bc27.jpg",
+    "credit": "Desilu ProductionsSVG conversion by JBarta · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:I_Love_Lucy_title.svg"
+  },
+  "Alfred_Hitchcock": {
+    "file": "e94889ff680c.jpg",
+    "credit": "Ante Brkan · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Hitchcock,_Alfred_02.jpg"
+  },
+  "Sean_Connery": {
+    "file": "f158ba7c488c.jpg",
+    "credit": "Unknown author – Comet Photo AG (Zürich) · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sean_Connery_as_James_Bond_at_Switzerland_1964_(two_thirds_crop).jpg"
+  },
+  "Leonard_Nimoy": {
+    "file": "91c9ffd6cb8b.jpg",
+    "credit": "CBS Television · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonard_Nimoy_Mission_Impossible.jpg"
+  },
+  "Marlon_Brando": {
+    "file": "cba1f36da119.jpg",
+    "credit": "None visible/Paramount Pictures · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Marlon_Brando_publicity_for_One-Eyed_Jacks.png"
+  },
+  "Mark_Hamill": {
+    "file": "17c066f9a82d.jpg",
+    "credit": "Kevin Paul · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mark_Hamill_at_Fan_Expo_Anaheim_2026-1_(3x4_cropped).jpg"
+  },
+  "Steven_Spielberg": {
+    "file": "f69a6897767d.jpg",
+    "credit": "Martin Kraft · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MKr25402_Steven_Spielberg_(Berlinale_2023)_(3x4_cropped).jpg"
+  },
+  "Michael_J._Fox": {
+    "file": "63f555199e49.jpg",
+    "credit": "Chuck Kennedy (Pete for America) · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_J_Fox_2020.jpg"
+  },
+  "Jerry_Seinfeld": {
+    "file": "db2729da8d94.jpg",
+    "credit": "Zafrir Keren - צפריר קרן · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jerry_Seinfeld_2023.jpg"
+  },
+  "Gillian_Anderson": {
+    "file": "1a441c88ce3d.jpg",
+    "credit": "SpiritedMichelle · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gillian_Anderson_at_Fan_Expo_Denver_2026_02.jpg"
+  },
+  "Jennifer_Aniston": {
+    "file": "c8c9844751da.jpg",
+    "credit": "Angela George · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:JenniferAnistonHWoFFeb2012.jpg"
+  },
+  "Quentin_Tarantino": {
+    "file": "54fb84dcc8ea.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Quentin_Tarantino_by_Gage_Skidmore.jpg"
+  },
+  "Leonardo_DiCaprio": {
+    "file": "ae37b700050b.jpg",
+    "credit": "Raph_PH · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LeoPTABFI191125-28_(cropped).jpg"
+  },
+  "James_Gandolfini": {
+    "file": "c7205e2f71fb.jpg",
+    "credit": "gdcgraphics · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Gandolfini_@_Toronto_International_Film_Festival_2011.jpg"
+  },
+  "Keanu_Reeves": {
+    "file": "fc0889b1a047.jpg",
+    "credit": "Gabriel Hutchinson · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_at_TIFF_2025_02_(Cropped).jpg"
+  },
+  "Daniel_Radcliffe": {
+    "file": "218e9257d2cb.jpg",
+    "credit": "Philip Romano · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DanielRadcliffe.jpg"
+  },
+  "Peter_Jackson": {
+    "file": "9030d14c3b9c.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peter_Jackson_SDCC_2014.jpg"
+  },
+  "Steve_Carell": {
+    "file": "05a270133614.jpg",
+    "credit": "Kevin Paul · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Carell_-_The_40-Year-Old-Virgin.jpg"
+  },
+  "Bryan_Cranston": {
+    "file": "c8d98ab59a66.jpg",
+    "credit": "PhilipRomano · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BryanCranston-byPhilipRomano_(cropped).jpg"
+  },
+  "Robert_Downey_Jr.": {
+    "file": "18f3a8291f56.jpg",
+    "credit": "PhilipRomano · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg"
+  },
+  "James_Cameron": {
+    "file": "9860a42acf7d.jpg",
+    "credit": "Kevin Paul · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Cameron_at_53rd_Saturn_Awards_2026-01_(cropped).jpg"
+  },
+  "Emilia_Clarke": {
+    "file": "81cc5d129755.jpg",
+    "credit": "Vengerb3rg · CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_at_the_2023_Harper%27s_Bazaar_Women_of_the_Year_Awards.jpg"
+  },
+  "George_Lucas": {
+    "file": "334633aa1b0a.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Lucas_by_Gage_Skidmore.jpg"
+  },
+  "Kevin_Spacey": {
+    "file": "dcd85456d672.jpg",
+    "credit": "Harald Krichel · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kevin_Spacey-9243.jpg"
+  },
+  "Millie_Bobby_Brown": {
+    "file": "f90127c71996.jpg",
+    "credit": "TheWrap · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Millie_Bobby_Brown_2025_(1).png"
+  },
+  "Bong_Joon_Ho": {
+    "file": "5ad48033dcd7.jpg",
+    "credit": "Jay Dixit · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bong_Joon_Ho_at_Busan_Film_Festival,_smaller_(cropped).jpg"
+  },
+  "Will_Smith": {
+    "file": "600f065d7c91.jpg",
+    "credit": "TechCrunch · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2019_-_Day_1_(48834070763)_(cropped).jpg"
+  },
+  "Margot_Robbie": {
+    "file": "15e53320b6b3.jpg",
+    "credit": "Ondine Goat · CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Margot_Robbie_Wuthering_Heights_premiere_(cropped).jpg"
+  },
+  "Jeff_Probst": {
+    "file": "5868675a50c1.jpg",
+    "credit": "The Street Interviewer · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeff_Probst_2017_(cropped).png"
+  },
+  "Kelly_Clarkson": {
+    "file": "e55a268fdb48.jpg",
+    "credit": "Stephen Schester/Carlin Leslie · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Kelly_Clarkson_2018_DoD_Warrior_Games_Opening_Ceremony_14_-_Cropped_01.jpg"
+  },
+  "Ozzy_Osbourne": {
+    "file": "8e98a7e85e17.jpg",
+    "credit": "Warner Bros. Records · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Ozzy_Osbourne_in_1970_(medium-sized_crop).jpg"
+  },
+  "Paris_Hilton": {
+    "file": "4ffd2e63f48b.jpg",
+    "credit": "Kevin Paul · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_Hilton_at_WWD_Style_Awards_2026_(cropped).jpg"
+  },
+  "Heidi_Klum": {
+    "file": "04b9b3cfe142.jpg",
+    "credit": "Colleen Sturtevant · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Heidi_Klum_Colleen_Sturtevant_Photography-3.jpg"
+  },
+  "Simon_Cowell": {
+    "file": "7ccae481c729.jpg",
+    "credit": "UKinUSA · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Simon_Cowell_at_Greater_Together_LA_2026_(cropped)_2.jpg"
+  },
+  "Gordon_Ramsay": {
+    "file": "3f4d00ada47a.jpg",
+    "credit": "Dave Pullig · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gordon_Ramsay_(cropped).jpg"
+  },
+  "Kim_Kardashian": {
+    "file": "6382f8beec6b.jpg",
+    "credit": "Eva Rinaldi · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kim_Kardashian_West_2014.jpg"
+  },
+  "RuPaul": {
+    "file": "a60133ff59cd.jpg",
+    "credit": "Government of California · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:2019_California_Hall_of_Fame_Ceremony_01_(cropped2).jpg"
+  },
+  "Susan_Boyle": {
+    "file": "5ea26f070fd7.jpg",
+    "credit": "Deborah Wilbanks · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Susan_Boyle_Nov_2009.jpg"
+  },
+  "One_Direction": {
+    "file": "ddc6467706ed.jpg",
+    "credit": "Eva Rinaldi · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:One_Direction_Sydney_4.jpg"
+  },
+  "Elvis_Presley": {
+    "file": "1bf4863298ab.jpg",
+    "credit": "Metro-Goldwyn-Mayer, Inc. Reproduction Number: LC-USZ6-2067 Location: NYWTS -- B · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Elvis_Presley_promoting_Jailhouse_Rock.jpg"
+  },
+  "Marilyn_Monroe": {
+    "file": "a62f4eaded56.jpg",
+    "credit": "Bert Parry · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Monroecirca1953.jpg"
+  },
+  "The_Beatles": {
+    "file": "a81031be7270.jpg",
+    "credit": "Dezo Hoffmann, Distributed by Capitol Records · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg"
+  },
+  "Elizabeth_Taylor": {
+    "file": "e1f9c7a2f8ea.jpg",
+    "credit": "Studio publicity still · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Taylor,_Elizabeth_posed.jpg"
+  },
+  "Paul_McCartney": {
+    "file": "3688ed098210.jpg",
+    "credit": "Raph_PH · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MaccaLyricsRFH051121_(15_of_18)_(updated)_(cropped).jpg"
+  },
+  "John_Lennon": {
+    "file": "a9f498ac9844.jpg",
+    "credit": "Bob Gruen; Distributed by Capitol Records · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_2_(color)_(cropped).jpg"
+  },
+  "Wedding_of_Prince_Charles_and_Lady_Diana_Spencer": {
+    "file": "757023298b07.jpg",
+    "credit": "United Press International · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Wedding_of_Prince_Charles_and_Lady_Diana.jpg"
+  },
+  "Madonna": {
+    "file": "e4ddaa79edca.jpg",
+    "credit": "Raph_PH · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg"
+  },
+  "O._J._Simpson": {
+    "file": "5b4f36fff065.jpg",
+    "credit": "Gerald Johnson · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:O.J._Simpson_1990_%C2%B7_DN-ST-91-03444_crop.JPEG"
+  },
+  "Hugh_Grant": {
+    "file": "144dc8bce2b1.jpg",
+    "credit": "Kurt Kulac · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hugh_Grant_in_2014.jpg"
+  },
+  "Pamela_Anderson": {
+    "file": "ed9185f2c9eb.jpg",
+    "credit": "Norman Wong · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pamela_Anderson_2024_Headshot_by_Norman_Wong.jpg"
+  },
+  "Spice_Girls": {
+    "file": "df7f90c60759.jpg",
+    "credit": "Ezekiel. · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Spice_Girls_in_Toronto,_Ontario.jpg"
+  },
+  "Ellen_DeGeneres": {
+    "file": "8629a2f44f63.jpg",
+    "credit": "Toglenn · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ellen_DeGeneres_2011.jpg"
+  },
+  "Diana,_Princess_of_Wales": {
+    "file": "d53222c7ab94.jpg",
+    "credit": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA (Archived · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diana,_Princess_of_Wales_1997_(2).jpg"
+  },
+  "Monica_Lewinsky": {
+    "file": "03053bf08007.jpg",
+    "credit": "PhilipRomanoPhoto · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Monica_Lewinsky_by_Philip_Romano_2025_(3x4_cropped).jpg"
+  },
+  "Ben_Affleck": {
+    "file": "274e289adc47.jpg",
+    "credit": "LucaFazPhoto · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ben_Affleck_at_83rd_Venice_International_Film_Festival-1_(cropped).jpg"
+  },
+  "Britney_Spears": {
+    "file": "c66650060e19.jpg",
+    "credit": "Glenn Francis · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Britney_Spears_2013_(Straighten_Crop).jpg"
+  },
+  "Janet_Jackson": {
+    "file": "6c2423be3c45.jpg",
+    "credit": "Rich Esteban · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:JanetJacksonUnbreakableTourSanFran2015_(cropped).jpg"
+  },
+  "Brad_Pitt": {
+    "file": "05f52b5ab6e0.jpg",
+    "credit": "Harald Krichel · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brad_Pitt-69858.jpg"
+  },
+  "Tom_Cruise": {
+    "file": "e0d7f3e9588c.jpg",
+    "credit": "Kevin Paul · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg"
+  },
+  "Kanye_West": {
+    "file": "bbf1583fb702.jpg",
+    "credit": "David Shankbone · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_2009_Tribeca_Film_Festival_(crop_2).jpg"
+  },
+  "Michael_Jackson": {
+    "file": "d9b8eb3e836f.jpg",
+    "credit": "Matthew Rolston; Distributed by Epic Records · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg"
+  },
+  "Wedding_of_Prince_William_and_Catherine_Middleton": {
+    "file": "0f02845c2704.jpg",
+    "credit": "Robbie Dale · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:All_smiles_Wedding_of_Prince_William_of_Wales_and_Kate_Middleton.jpg"
+  },
+  "Amy_Winehouse": {
+    "file": "3cb615c8ea0f.jpg",
+    "credit": "Rama · CC BY-SA 2.0 fr",
+    "page": "https://commons.wikimedia.org/wiki/File:Amy_Winehouse_f4962007_crop.jpg"
+  },
+  "Whitney_Houston": {
+    "file": "d6d8cbc8fc9b.jpg",
+    "credit": "PH2 Mark Kettenhofen · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Whitney_Houston_(cropped3).JPEG"
+  },
+  "Psy": {
+    "file": "a19bac3f36ab.jpg",
+    "credit": "Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_27_(8198008711).jpg"
+  },
+  "Miley_Cyrus": {
+    "file": "eae15124c0c5.jpg",
+    "credit": "TNT Brasil · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Miley_Cyrus_Grammy_Awards_2024_(cropped).png"
+  },
+  "Caitlyn_Jenner": {
+    "file": "c1d7ba15c8ad.jpg",
+    "credit": "Web Summit · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Web_Summit_2017_-_Future_Societies_SM0_1242_(38228173296)_(cropped).jpg"
+  },
+  "David_Bowie": {
+    "file": "1de5560e4371.jpg",
+    "credit": "Adam Bielawski · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg"
+  },
+  "Prince_(musician)": {
+    "file": "ba616295d9f7.jpg",
+    "credit": "Unknown author, based on File:Prince promo picture (1988; cropped) · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Prince_promo_picture_(1988;_cropped_and_retouched).png"
+  },
+  "Angelina_Jolie": {
+    "file": "0cd7e35d574e.jpg",
+    "credit": "Harald Krichel · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Angelina_Jolie-643531_(cropped).jpg"
+  },
+  "Harvey_Weinstein": {
+    "file": "61854130b1f6.jpg",
+    "credit": "Georges Biard · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvey_Weinstein_C%C3%A9sars_2014_(cropped)_(centered).jpg"
+  },
+  "Wedding_of_Prince_Harry_and_Meghan_Markle": {
+    "file": "871b80f65ecf.jpg",
+    "credit": "Londisland - YouTube · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Prince_Harry_and_Meghan%E2%80%99s_carriage_procession_through_streets_of_Windsor_04.jpg"
+  },
+  "Prince_Andrew,_Duke_of_York": {
+    "file": "e03feb5cc27e.jpg",
+    "credit": "Titanic Belfast · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Duke_of_York_in_Belfast_(cropped_3).jpg"
+  },
+  "Oprah_Winfrey": {
+    "file": "cd02fed37621.jpg",
+    "credit": "US Embassy South Africa · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg"
+  },
+  "Johnny_Depp": {
+    "file": "2096555bfd2a.jpg",
+    "credit": "Harald Krichel · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Johnny_Depp_2020.jpg"
+  },
+  "Jennifer_Lopez": {
+    "file": "524d64308dbc.jpg",
+    "credit": "Everwest · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_(cropped_3).jpg"
+  },
+  "Taylor_Swift": {
+    "file": "1585bd36d5ad.jpg",
+    "credit": "iHeartRadioCA · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png"
+  },
+  "Travis_Kelce": {
+    "file": "7ec75961017d.jpg",
+    "credit": "Adam Schultz · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Travis_Kelce_in_the_Oval_Office_of_the_White_House_on_June_5,_2023_-_P20230605AS-0902_(cropped).jpg"
+  },
+  "Matthew_Perry": {
+    "file": "e54ceb10d4ac.jpg",
+    "credit": "Valerie Jarrett / @vj44 via X (Twitter) · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Matthew_Perry_in_support_of_Awareness_on_Drug_Courts_and_Reduced_Substance_Abuse.jpg"
+  },
+  "Sean_Combs": {
+    "file": "8672da9a7c59.jpg",
+    "credit": "Nicolas Richoffer · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sean_Combs_Cannes_2012_(3x4_cropped_2).jpg"
+  },
+  "Wright_Flyer": {
+    "file": "a0b333070c36.jpg",
+    "credit": "John T. Daniels · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg"
+  },
+  "Albert_Einstein": {
+    "file": "21b664a341f5.jpg",
+    "credit": "Oren Jack Turner · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg"
+  },
+  "John_Logie_Baird": {
+    "file": "970c2f91ba71.jpg",
+    "credit": "Unknown author · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Logie_Baird_in_1917.jpg"
+  },
+  "Alexander_Fleming": {
+    "file": "9df849dc76fd.jpg",
+    "credit": "Official photographer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg"
+  },
+  "Jonas_Salk": {
+    "file": "90fc73464633.jpg",
+    "credit": "SAS Scandinavian Airlines · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Jonas_Salk_candid.jpg"
+  },
+  "Sputnik_1": {
+    "file": "52d24fb616e8.jpg",
+    "credit": "Andrey Butko · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg"
+  },
+  "Yuri_Gagarin": {
+    "file": "4c65cf28355d.jpg",
+    "credit": "Александр Моклецов / СовИнформБюро · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_with_awards_(cropped)_2.jpg"
+  },
+  "Apollo_11": {
+    "file": "2bdac9575be3.jpg",
+    "credit": "Neil A. Armstrong · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg"
+  },
+  "Pong": {
+    "file": "185b2b9e573c.jpg",
+    "credit": "Chris Rand · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Signed_Pong_Cabinet.jpg"
+  },
+  "Bill_Gates": {
+    "file": "c2f1df0e7070.jpg",
+    "credit": "Bogdan Hoyaux / European Union · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg"
+  },
+  "Concorde": {
+    "file": "f746272ee245.jpg",
+    "credit": "Eduard Marmet · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg"
+  },
+  "Steve_Wozniak": {
+    "file": "2f4e6f199dee.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Wozniak_by_Gage_Skidmore_3_(cropped).jpg"
+  },
+  "1980_eruption_of_Mount_St._Helens": {
+    "file": "3b138106f457.jpg",
+    "credit": "Austin Post · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:MSH80_eruption_mount_st_helens_05-18-80-dramatic-edit.jpg"
+  },
+  "Macintosh_128K": {
+    "file": "11f27217218f.jpg",
+    "credit": "Sailko · CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg"
+  },
+  "Space_Shuttle_Challenger_disaster": {
+    "file": "633d01706b6c.jpg",
+    "credit": "Kennedy Space Center · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Challenger_explosion.jpg"
+  },
+  "Game_Boy": {
+    "file": "4f6b17082bd8.jpg",
+    "credit": "Transfrom JPEG version and remove white background. Original by Evan-Amos. · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png"
+  },
+  "Hubble_Space_Telescope": {
+    "file": "69be1ba45904.jpg",
+    "credit": "NASA · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg"
+  },
+  "Tim_Berners-Lee": {
+    "file": "d5f3f6801655.jpg",
+    "credit": "Summit · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+  },
+  "Jeff_Bezos": {
+    "file": "970fbd1eba21.jpg",
+    "credit": "SECWAR · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg"
+  },
+  "Deep_Blue_(chess_computer)": {
+    "file": "2ba937b7442e.jpg",
+    "credit": "James the photographer · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg"
+  },
+  "Larry_Page": {
+    "file": "f7e49d9d90ec.jpg",
+    "credit": "Stansfield PL · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Larry_Page_in_the_European_Parliament,_17.06.2009_(cropped_2).jpg"
+  },
+  "Jimmy_Wales": {
+    "file": "52459f482f77.jpg",
+    "credit": "PhilipRomano · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jimmy_Wales_by_Philip_Romano_(3x4_cropped).jpg"
+  },
+  "IPod_Classic": {
+    "file": "5e00fbb5e026.jpg",
+    "credit": "es:Usuario:House · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:6G_iPod.svg"
+  },
+  "Mark_Zuckerberg": {
+    "file": "08a03d8a3a79.jpg",
+    "credit": "The White House · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg"
+  },
+  "Pluto": {
+    "file": "bce8c9aca412.jpg",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Inst · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.png"
+  },
+  "Jack_Dorsey": {
+    "file": "815401bc4eda.jpg",
+    "credit": "Mark Warner · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jack_Dorsey_in_Washington_D.C._-_2018_(44538272181)_(cropped).jpg"
+  },
+  "Steve_Jobs": {
+    "file": "141bb10a3ed5.jpg",
+    "credit": "Matthew Yohe · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg"
+  },
+  "Peter_Higgs": {
+    "file": "5b2332d337e0.jpg",
+    "credit": "Bengt Nyman · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nobel_Prize_24_2013_(cropped).jpg"
+  },
+  "Messier_87": {
+    "file": "bef7671d2f67.jpg",
+    "credit": "en:NASA, en:STScI, en:WikiSky · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Messier_87_Hubble_WikiSky.jpg"
+  },
+  "James_Webb_Space_Telescope": {
+    "file": "14fc07dfa521.jpg",
+    "credit": "NASA · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_3.png"
+  },
+  "Elon_Musk": {
+    "file": "96d8b5b3b5b2.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+  },
+  "Ahuzat_Bayit": {
+    "file": "ab6bca7ac8c7.jpg",
+    "credit": "צלמי אמריקן קולוני · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:AhuzatBayit.jpg"
+  },
+  "Eichmann_trial": {
+    "file": "54c7d6e05767.jpg",
+    "credit": "Israeli GPO photographer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Adolf_Eichmann_is_sentenced_to_death_at_the_conclusion_of_the_Eichmann_Trial_USHMM_65289.jpg"
+  },
+  "Shmuel_Yosef_Agnon": {
+    "file": "7b2c90284a3d.jpg",
+    "credit": "Israeli GPO photographer · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%95%D7%A8%D7%98%D7%A8%D7%98_%D7%A9%22%D7%99_%D7%A2%D7%92%D7%A0%D7%95%D7%9F_(cropped).jpg"
+  },
+  "Golda_Meir": {
+    "file": "fa4b6021119b.jpg",
+    "credit": "Willem van de Poll · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golda_Meir_(1964)_cropped.jpg"
+  },
+  "Operation_Entebbe": {
+    "file": "d8513b137593.jpg",
+    "credit": "IDF Spokesperson's Unit photographer · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Operation_Thunderbolt._IV.jpg"
+  },
+  "Menachem_Begin": {
+    "file": "7a7650d131cb.jpg",
+    "credit": "MSGT DENHAM · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Menachem_Begin_and_Cyrus_R._Vance_(cropped)_(2).JPEG"
+  },
+  "Izhar_Cohen": {
+    "file": "753fb1ee0153.jpg",
+    "credit": "Gideon Markowiz · CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dan_Hadani_collection_(990040381640205171).jpg"
+  },
+  "Egypt–Israel_peace_treaty": {
+    "file": "a58509349aa1.jpg",
+    "credit": "Yaakov Saar · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_THE_TRIPLE_HANDSHAKE_IN_THE_PEACE_TREATY_SIGNING_BETWEEN_ISRAEL_AND_EGYPT.jpg"
+  },
+  "Yael_Arad": {
+    "file": "191753ecd1e7.jpg",
+    "credit": "Leah Jones from Chicago, USA · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yael_Arad.jpg"
+  },
+  "Israel–Jordan_peace_treaty": {
+    "file": "17cdc9f703fd.jpg",
+    "credit": "Yaakov Saar · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_PM_YITZHAK_RABIN_AND_JORDAN%27S_KING_HUSSEIN_SIGN_THE_PEACE_TREATY.jpg"
+  },
+  "Dana_International": {
+    "file": "22c623e4d05e.jpg",
+    "credit": "Dr. Avishai Teicher · CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_48024_Dana_International_in_Ramat_Gan.JPG"
+  },
+  "Ehud_Barak": {
+    "file": "05fe7db8d76f.jpg",
+    "credit": "Yaakov Saar · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ehud_Barak_1999.jpg"
+  },
+  "Ariel_Sharon": {
+    "file": "3d3070fd07b4.jpg",
+    "credit": "Avi Ohayon · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ariel_Sharon_official_portrait_2001.webp"
+  },
+  "Daniel_Kahneman": {
+    "file": "a2f42583d9f1.jpg",
+    "credit": "nrkbeta · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg"
+  },
+  "Ilan_Ramon": {
+    "file": "6e5ac5f2d39f.jpg",
+    "credit": "NASA · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilan_Ramon,_NASA_photo_portrait_in_orange_suit.jpg"
+  },
+  "Ninet_Tayeb": {
+    "file": "63ec7f22cd42.jpg",
+    "credit": "Justin Higuchi · CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ninet_Tayeb_-_February_2017_-_3.jpg"
+  },
+  "Gal_Fridman": {
+    "file": "53c3dc18a05d.jpg",
+    "credit": "Moshe Milner · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gal_Fridman_(ISR).jpg"
+  },
+  "Ari_Folman": {
+    "file": "149d940c8dbf.jpg",
+    "credit": "אליס טוויד · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DSC_0702_ARI_FOLMAN_ELISE_TOIDE.jpg"
+  },
+  "Ada_Yonath": {
+    "file": "9d56b3ed20ac.jpg",
+    "credit": "Staff photographer · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ada_Yonath_2013_January_CHF.jpg"
+  },
+  "2011_Israeli_social_justice_protests": {
+    "file": "7b381709276f.jpg",
+    "credit": "`avivi · CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Israel_Housing_Protests_Tel_Aviv_August_6_2011b.jpg"
+  },
+  "Lior_Raz": {
+    "file": "4ef5dd9a72e2.jpg",
+    "credit": "Ofer Hajayov · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lior_Raz_1.jpg"
+  },
+  "Gal_Gadot": {
+    "file": "8f23d9fe62d0.jpg",
+    "credit": "Gage Skidmore · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gal_Gadot_by_Gage_Skidmore_3.jpg"
+  },
+  "Netta_Barzilai": {
+    "file": "15b21b476a88.jpg",
+    "credit": "Daniel Kaminsky · CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Netta_Barzilai.jpg"
+  },
+  "Beresheet": {
+    "file": "76c652e5dfb2.jpg",
+    "credit": "TaBaZzz · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beresheet_model_on_Habima_Square_20190222_01.jpg"
+  },
+  "Abraham_Accords": {
+    "file": "ae378b47b774.jpg",
+    "credit": "The White House from Washington, DC · Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Trump_and_The_First_Lady_Participate_in_an_Abraham_Accords_Signing_Ceremony_(cropped).jpg"
+  },
+  "Artem_Dolgopyat": {
+    "file": "f0a3ecfe2c64.jpg",
+    "credit": "Mark Neyman · CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dolgopyat_Honored_at_Beit_HaNassi,_in_Jerusalem_(5136)_(cropped).jpg"
+  }
+}
