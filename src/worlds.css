@@ -674,21 +674,14 @@
 [data-world='hindsight'] .marks i.now {
   outline-color: #111;
 }
-/* Cards are lines of the chart: the higher up, the bigger the type, as on the wall. */
+/* Cards are lines of the chart, all the same size so the timeline reads evenly. */
 [data-world='hindsight'] .card {
-  --layer: 0;
   background: #fff;
   border: 1.5px solid #111;
   border-radius: 10px;
 }
 [data-world='hindsight'] .card::before {
   width: 5px;
-}
-[data-world='hindsight'] .card.placed .card-text {
-  font-size: calc(14px + var(--layer) * 5px);
-}
-[data-world='hindsight'] .card.placed .card-year {
-  font-size: calc(20px + var(--layer) * 8px);
 }
 [data-world='hindsight'] .card.hand {
   border: 2.5px solid #111;
@@ -701,25 +694,8 @@
 [data-world='hindsight'] .card.hand .card-year {
   font-size: 46px;
 }
-/* Out of focus until it's read. */
-[data-world='hindsight'] .card.hand:not(.flip) .card-photo img {
-  filter: blur(9px);
-  transform: scale(1.04);
-}
 [data-world='hindsight'] .card.hand.flip.right {
   border-color: var(--green);
-  animation: focus 0.6s ease-out;
-}
-[data-world='hindsight'] .card.hand.flip.right .card-photo img {
-  animation: focus 0.7s ease-out;
-}
-@keyframes focus {
-  from {
-    filter: blur(9px);
-  }
-  to {
-    filter: blur(0);
-  }
 }
 /* Wrong: double vision, red and green, like the eye doctor's duochrome test. */
 [data-world='hindsight'] .card.hand.flip.wrong {
@@ -1893,12 +1869,13 @@ div.world-tile .world-play {
 [data-world] .timeline .axis {
   font-size: 10px;
 }
-/* Hindsight's chart lines still shrink down the chart, but gently. */
+/* Hindsight's chart lines are all one size. */
 [data-world='hindsight'] .timeline .card.placed .card-text {
-  font-size: calc(13px + var(--layer) * 2px);
+  font-size: 13px;
 }
 [data-world='hindsight'] .timeline .card.placed .card-year {
-  font-size: calc(16px + var(--layer) * 5px);
+  font-size: 17px;
+  min-width: 2.6rem;
 }
 /* Strata's slabs are tighter, and their pixel year smaller. */
 [data-world='strata'] .timeline .card:not(.hand) {
@@ -1953,5 +1930,5 @@ div.world-tile .world-play {
   font-size: 11px;
 }
 [data-world='hindsight'] .timeline.denser .card.placed .card-year {
-  font-size: calc(14px + var(--layer) * 3px);
+  font-size: 17px;
 }

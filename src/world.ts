@@ -1,7 +1,7 @@
 // The games built on the one deck: Strata, an 8-bit archaeological dig,
 // Hindsight, an eye test, and Throwback, a social feed scrolled back in time.
 // Each is its own world: its own name, words (i18n.ts), look (worlds.css) and
-// moments (a layer settling in or a cave-in; a picture snapping into focus or
+// moments (a layer settling in or a cave-in; a card read right or
 // going double; a post liked or deleted). The world is a
 // data-world attribute on <html>, picked on the first screen (or with
 // ?world=NAME, which game and daily links carry) and remembered on this device.

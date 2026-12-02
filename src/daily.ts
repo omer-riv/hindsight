@@ -62,8 +62,13 @@ async function fetchJson<T>(url: URL): Promise<T> {
 
 let leave: () => void = () => {};
 
+/** How long a turned-over card stays up before the run moves on by itself: the flip and its moment play out, and the year can be read. */
+const AUTO_NEXT_MS = 2000;
+let autoNext = 0;
+
 export async function dailyScreen(goHome: () => void): Promise<void> {
   leave = () => {
+    clearTimeout(autoNext);
     history.replaceState(null, '', location.pathname);
     goHome();
   };
@@ -210,7 +215,7 @@ function revealed(run: Run, card: Card, slot: number, correct: boolean, points: 
         'section',
         { class: 'screen play' },
         header(run, draw),
-        // Still on the step just played: the way on down is the next button.
+        // Still on the step just played: the run goes on down by itself once the card has been seen.
         progress(run, run.index),
         h(
           'div',
@@ -224,10 +229,11 @@ function revealed(run: Run, card: Card, slot: number, correct: boolean, points: 
           h('div', { class: 'panel-title' }, t('yourTimeline')),
           timeline(run.timeline, correct ? { kept: card.id } : { slot, wrong: card }),
         ),
-        h('div', { class: 'actions' }, h('button', { class: 'btn primary big', onclick: () => moveDown(() => next(run)) }, run.index >= DAILY_CARDS ? t('finish') : t('next'))),
       ),
     );
   draw();
+  clearTimeout(autoNext);
+  autoNext = window.setTimeout(() => moveDown(() => next(run)), AUTO_NEXT_MS);
 }
 
 const clock = (ms: number) => {

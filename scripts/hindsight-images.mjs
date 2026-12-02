@@ -19,7 +19,7 @@ const EVENTS = join(root, 'src/events.ts');
 const OUT_JSON = join(root, 'src/images.json');
 const OUT_DIR = join(root, 'public/img');
 const UA = 'HindsightCardBuilder/1.0 (map quiz party game build script)';
-const WIDTH = 480;
+const WIDTH = 960;
 
 const str = String.raw`'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"`;
 const row = new RegExp(String.raw`^\s*\[\d{3,4}, (?:${str}), (?:${str}), '([^']+)'\],?\s*$`);
@@ -88,8 +88,8 @@ for (const title of titles) {
   }
   const tmp = join(OUT_DIR, `${file}.src`);
   writeFileSync(tmp, bytes);
-  // A plain JPEG, at most 480 wide and 360 tall, with the metadata stripped.
-  execFileSync('convert', [`${tmp}[0]`, '-background', 'white', '-flatten', '-resize', '480x360>', '-strip', '-quality', '78', join(OUT_DIR, file)]);
+  // A plain JPEG, at most 960 wide and 720 tall, with the metadata stripped.
+  execFileSync('convert', [`${tmp}[0]`, '-background', 'white', '-flatten', '-resize', '960x720>', '-strip', '-quality', '78', join(OUT_DIR, file)]);
   execFileSync('rm', ['-f', tmp]);
   result[title] = { file, credit: `${artist.slice(0, 80)} · ${license}`, page: ii.descriptionurl };
   save();

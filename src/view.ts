@@ -61,7 +61,7 @@ export function cardFace(card: HiddenCard | Card, extra = ''): HTMLElement {
   const hand = extra.split(' ').includes('hand');
   // The big card shows the whole photo, never cropped, over a blurred copy of itself that fills the frame.
   const src = card.img ? imgUrl(card.img) : '';
-  // Still buried in Strata, a find's photo is pixelated; in Hindsight, it is out of focus until the card is read.
+  // Still buried in Strata, a find's photo is pixelated.
   const picture = () => (!revealed && world === 'strata' ? pixelated(src) : h('img', { src, alt: '', decoding: 'async' }));
   const photo = !card.img
     ? null
@@ -257,8 +257,8 @@ export function draggable(el: HTMLElement, card: HiddenCard, o: DragOptions): vo
 /**
  * What a placed card sets off, in each world's way. In Strata a right find
  * settles with a puff of dust and a wrong one caves in under a cloud of
- * rubble; Hindsight's moments are the snap into focus and the double vision
- * of its styles, with a burst of green for a right card.
+ * rubble; in Hindsight a right card turns green with a burst of confetti,
+ * and a wrong one goes double (in its styles).
  */
 export function moment(correct: boolean, from: Element | null): void {
   if (world === 'strata') burst(from, { colors: correct ? ['#c9a27a', '#8a5a34', '#e3c79a'] : ['#6b5a4c', '#3d3028', '#9b8b7a'], count: correct ? 18 : 34, pixel: true });
