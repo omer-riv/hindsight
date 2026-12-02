@@ -41,7 +41,7 @@ npm run typecheck
 
 ## Deploying
 
-Cloudflare's GitHub integration (Workers Builds) builds and deploys the Worker named in `wrangler.jsonc`: `npm run build`, then `npx wrangler deploy` on `main`, and `npx wrangler versions upload` for a preview of every other branch. `wrangler deploy` also sets up the custom domain in `routes`.
+Cloudflare's GitHub integration (Workers Builds) deploys the Worker named in `wrangler.jsonc` with `npx wrangler deploy` on every push to `main`, and a preview of every other branch. Wrangler builds the page first (`build` in `wrangler.jsonc`), so the dashboard needs no build command. `wrangler deploy` also sets up the custom domain in `routes`.
 
 ## Three worlds
 
