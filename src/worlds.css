@@ -1877,6 +1877,17 @@ div.world-tile .world-play {
   font-size: 17px;
   min-width: 2.6rem;
 }
+/* Every line of the chart is the same height too: room for two lines of words whether
+   the event needs them or not, and once the chart is fuller, one fixed row (a thumbnail fits it). */
+[data-world='hindsight'] .timeline .card:not(.hand) .card-text {
+  min-height: 2.5em;
+}
+[data-world='hindsight'] .timeline.dense .card:not(.hand) .card-text {
+  min-height: 0;
+}
+[data-world='hindsight'] .timeline.dense .card:not(.hand) {
+  grid-template-rows: 26px;
+}
 /* Strata's slabs are tighter, and their pixel year smaller. */
 [data-world='strata'] .timeline .card:not(.hand) {
   margin: 2px 4px;
