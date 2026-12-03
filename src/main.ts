@@ -7,7 +7,8 @@ import './worlds.css';
 import { LOOKS, journey, lockLook, lockedLook, type Look } from './journey';
 import { WORLDS, applyWorld, setDepth, vision, world, type WorldId } from './world';
 import { GameSocket, createGame, deviceSecret, peekGame, saveName, savedName } from './client';
-import { applyLang, formatNumber, lang, t } from './i18n';
+import { applyLang, formatNumber, lang, quip, t } from './i18n';
+import { missBy, quipKind, streakOf } from './quips';
 import { dailyScreen, dailySummary } from './daily';
 import {
   CATEGORIES,
@@ -24,7 +25,7 @@ import {
   type PlayerView,
   type ServerMessage,
 } from './shared';
-import { cardFace, countdown, draggable, h, langButton, logo, moment, show, timeline, vibrate, type Child } from './view';
+import { cardFace, countdown, draggable, h, langButton, logo, moment, quipBubble, show, timeline, vibrate, type Child } from './view';
 
 applyLang();
 applyWorld();
@@ -262,6 +263,8 @@ interface Session {
   /** The gap picked on this device's own turn, before the server confirms it. */
   slot: number | null;
   lastReveal: string;
+  /** Each player's results so far, newest last, for Hindsight's streak quips. */
+  results: Map<string, boolean[]>;
 }
 
 let session: Session | null = null;
@@ -271,7 +274,7 @@ function play(code: string): void {
   session?.socket.close();
   history.replaceState(null, '', `${location.pathname}?g=${code}&world=${world}`);
   const socket = new GameSocket(code, () => ({ t: 'hello', secret: deviceSecret(), name: savedName() }));
-  const s: Session = { code, socket, you: null, view: null, online: false, viewing: null, slot: null, lastReveal: '' };
+  const s: Session = { code, socket, you: null, view: null, online: false, viewing: null, slot: null, lastReveal: '', results: new Map() };
   session = s;
   socket.onStatus = (open) => {
     s.online = open;
@@ -306,7 +309,17 @@ function receive(s: Session, msg: ServerMessage): void {
     s.lastReveal = revealKey;
     // Each new card arrives in the world's way (a blink, a lens flip, the next line of the chart).
     render();
-    if (fresh) moment(msg.view.reveal!.correct, document.querySelector('.card.hand'));
+    if (fresh) {
+      const { card, slot, correct } = msg.view.reveal!;
+      const hand = document.querySelector('.card.hand');
+      moment(correct, hand);
+      // The timeline as it was before the card: a wrong card isn't in it, a right one is taken out again.
+      const cards = (msg.view.players.find((p) => p.id === msg.view.turnId)?.cards ?? []).filter((c) => c.id !== card.id);
+      const results = s.results.get(msg.view.turnId!) ?? [];
+      results.push(correct);
+      s.results.set(msg.view.turnId!, results);
+      quipBubble(quip(quipKind(correct, streakOf(results), missBy(cards, slot, card.year))), correct, hand);
+    }
     return;
   }
   render();

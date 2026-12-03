@@ -351,6 +351,17 @@ export function moment(correct: boolean, from: Element | null): void {
   else if (correct) burst(from, { colors: ['#1b9e5a', '#7fd6a3', '#111'], count: 16, pixel: false });
 }
 
+/** A quip in a bubble on the card just turned over (leaving the line with its year above it showing), fading away by itself. */
+export function quipBubble(text: string | null, correct: boolean, from: Element | null): void {
+  document.querySelectorAll('.quip').forEach((old) => old.remove());
+  if (!text || !from) return;
+  const r = from.getBoundingClientRect();
+  const el = h('div', { class: `quip ${correct ? 'good' : 'bad'}`, role: 'status', style: `top:${r.top + r.height / 2}px` }, text);
+  document.body.append(el);
+  setTimeout(() => el.remove(), QUIP_MS);
+}
+const QUIP_MS = 2600;
+
 function burst(from: Element | null, o: { colors: string[]; count: number; pixel: boolean; glyph?: string }): void {
   if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = from.getBoundingClientRect();

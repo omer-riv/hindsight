@@ -3,9 +3,10 @@
 // points and up to 50 more for speed (dailyPoints). The server keeps the years:
 // a card's year is fetched once it has been placed. The run is saved on this
 // device as it goes, so a reload carries on rather than starting over.
-import { formatNumber, t } from './i18n';
+import { formatNumber, quip, t } from './i18n';
+import { missBy, quipKind, streakOf } from './quips';
 import { DAILY_CARDS, dailyPoints, dayOf, fits, type Card, type DailyPuzzle, type DailyReveal, type HiddenCard } from './shared';
-import { cardFace, countdown, draggable, h, langButton, logo, moment, show, timeline, vibrate } from './view';
+import { cardFace, countdown, draggable, h, langButton, logo, moment, quipBubble, show, timeline, vibrate } from './view';
 import { setDepth, shareMarks, vision, world } from './world';
 import { feedEra, journey, moveDown } from './journey';
 
@@ -196,6 +197,7 @@ async function place(run: Run, card: HiddenCard, slot: number, ms: number): Prom
   }
   const full: Card = { ...card, ...reveal };
   const correct = fits(run.timeline, slot, full.year);
+  const miss = missBy(run.timeline, slot, full.year);
   const points = dailyPoints(correct, ms);
   if (correct) run.timeline.splice(slot, 0, full);
   run.points.push(points);
@@ -204,7 +206,9 @@ async function place(run: Run, card: HiddenCard, slot: number, ms: number): Prom
   save(run);
   vibrate(correct ? [30, 40, 30] : 200);
   revealed(run, full, slot, correct, points);
-  moment(correct, document.querySelector('.card.hand'));
+  const hand = document.querySelector('.card.hand');
+  moment(correct, hand);
+  quipBubble(quip(quipKind(correct, streakOf(run.points.map((p) => p > 0)), miss)), correct, hand);
   return true;
 }
 

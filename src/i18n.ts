@@ -1,8 +1,9 @@
 // Every word on the page, in English and Hebrew, with each world's own words
 // over the shared ones. Each player picks their own language; the cards carry
 // both, so a game can mix the two.
-import type { Lang } from './shared';
+import type { Lang, Text } from './shared';
 import { world, type WorldId } from './world';
+import { quipDeck, type QuipKind } from './quips';
 
 const STRINGS = {
   title: { en: 'Hindsight', he: 'בדיעבד' },
@@ -364,6 +365,52 @@ const WORLD_STRINGS: Record<WorldId, Partial<Record<Key, Record<Lang, string>>>>
     shareLine: { en: '#tbt: I scrolled back 10 posts · {score} likes', he: '#פלאשבק: גללתי 10 פוסטים אחורה · {score} לייקים' },
   },
 };
+
+/**
+ * Hindsight's quips, one in a bubble over each card turned over (quips.ts picks
+ * the kind). Only Hindsight has them. The Hebrew keeps to forms that read the
+ * same for anyone.
+ */
+export const QUIPS: Partial<Record<WorldId, Record<QuipKind, Text[]>>> = {
+  hindsight: {
+    wrong: [
+      { en: 'In hindsight, literally any other year.', he: 'בדיעבד, כל שנה אחרת הייתה עדיפה.' },
+      { en: 'Looking back, it was obvious. Just not to you.', he: 'בדיעבד זה היה ברור. רק לא לך.' },
+      { en: 'Your optometrist called. They’re not angry, just disappointed.', he: 'האופטומטריסט התקשר. הוא לא כועס, רק מאוכזב.' },
+      { en: 'Hindsight is 20/20. Yours needs a prescription.', he: 'בדיעבד הכול ברור. אצלך צריך משקפיים.' },
+      { en: 'If you ever find a time machine, don’t use it. You’ll land in the wrong year.', he: 'אם תמצאו מכונת זמן, אל תשתמשו בה. תנחתו בשנה הלא נכונה.' },
+      { en: 'History will remember this. Mostly to laugh.', he: 'ההיסטוריה תזכור את זה. בעיקר כדי לצחוק.' },
+      { en: 'In hindsight, the Titanic also thought it was fine.', he: 'בדיעבד, גם בטיטאניק חשבו שהכול בסדר.' },
+      { en: 'Bold choice. So was the Hindenburg.', he: 'בחירה נועזת. גם ההינדנבורג הייתה.' },
+      { en: 'Even Napoleon misjudged Russia by less.', he: 'אפילו נפוליאון טעה ברוסיה בפחות.' },
+      { en: 'Your ex saw this coming.', he: 'גם האקס שלך ראה את זה בא.' },
+      { en: 'Time heals all wounds. Not this one.', he: 'הזמן מרפא הכול. חוץ מזה.' },
+      { en: 'Trust your gut, they said. Your gut has a criminal record.', he: '"תסמכו על הבטן", אמרו. לבטן שלך יש תיק פלילי.' },
+    ],
+    right: [
+      { en: 'In hindsight, you knew all along. Insufferable.', he: 'בדיעבד ידעת את זה מההתחלה. מעצבן.' },
+      { en: '20/20. Your optometrist is crying with joy.', he: 'ראייה של 20/20. האופטומטריסט בוכה מאושר.' },
+      { en: 'Nostradamus wants your number.', he: 'נוסטרדמוס מבקש את המספר שלך.' },
+      { en: 'Correct. Nobody likes this about you.', he: 'צדקת. אף אחד לא אוהב את זה בך.' },
+      { en: 'Hindsight and foresight? Leave some for the rest of us.', he: 'גם בדיעבד וגם מראש? תשאירו קצת לאחרים.' },
+      { en: 'Shame you weren’t there to warn everyone.', he: 'חבל שלא היית שם להזהיר את כולם.' },
+      { en: 'You’d have got a lifeboat on the Titanic. Probably.', he: 'על הטיטאניק היה לך מקום בסירת הצלה. כנראה.' },
+      { en: 'You clearly lived through this. Respect your elders.', he: 'רואים שחיית את זה. מכבדים את הגיל.' },
+      { en: 'Right. Suspiciously right. Are you from the future?', he: 'צדקת. חשוד מדי. באת מהעתיד?' },
+    ],
+    close: [{ en: 'So close. History doesn’t do “close”.', he: 'כמעט. בהיסטוריה אין "כמעט".' }],
+    cold: [{ en: 'At this point, just guess “before”.', he: 'בשלב הזה, פשוט תנחשו "לפני".' }],
+    hot: [{ en: 'Okay, who’s feeding you answers?', he: 'טוב, מי מעביר לך תשובות?' }],
+  },
+};
+
+const nextQuip = quipDeck();
+
+/** A quip for a card just turned over in this world, or null if it has none. */
+export function quip(kind: QuipKind): string | null {
+  const lines = QUIPS[world]?.[kind];
+  return lines?.length ? lines[nextQuip(`${world}:${kind}`, lines.length)][lang] : null;
+}
 
 const LANG_KEY = 'hindsight:lang:v1';
 
