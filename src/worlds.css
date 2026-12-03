@@ -1901,25 +1901,39 @@ div.world-tile .world-play {
   height: clamp(56px, 9dvh, 110px);
 }
 
-/* ===================== Hindsight's quips: a bubble that fades ===================== */
+/* ========== Hindsight's quips: a bubble over the header that fades ========== */
 .quip {
   position: fixed;
   z-index: 70;
   left: 50%;
-  max-width: min(320px, calc(100vw - 32px));
-  padding: 10px 16px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 8px 14px;
   border: 2px solid #111;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   color: #111;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.3;
   text-align: center;
   box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
   pointer-events: none;
-  transform: translate(-50%, -50%) rotate(-2deg);
-  animation: quip 2.6s ease forwards;
+  transform: translateX(-50%);
+  animation: quip 3s ease forwards;
+}
+/* The tail, pointing down at the result line. */
+.quip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: inherit;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-50%) rotate(45deg);
 }
 .quip.good {
   border-color: var(--green);
@@ -1930,22 +1944,22 @@ div.world-tile .world-play {
 @keyframes quip {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) rotate(-2deg) scale(0.6);
+    transform: translateX(-50%) translateY(-8px) scale(0.85);
   }
-  8% {
+  7% {
     opacity: 1;
-    transform: translate(-50%, -50%) rotate(-2deg) scale(1.06);
+    transform: translateX(-50%) scale(1.04);
   }
-  14% {
-    transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+  12% {
+    transform: translateX(-50%) scale(1);
   }
-  78% {
+  82% {
     opacity: 1;
-    transform: translate(-50%, -50%) rotate(-2deg);
+    transform: translateX(-50%);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -62%) rotate(-2deg);
+    transform: translateX(-50%) translateY(-8px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1954,7 +1968,7 @@ div.world-tile .world-play {
   }
   @keyframes quip-fade {
     0%,
-    78% {
+    82% {
       opacity: 1;
     }
     100% {

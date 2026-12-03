@@ -318,7 +318,7 @@ function receive(s: Session, msg: ServerMessage): void {
       const results = s.results.get(msg.view.turnId!) ?? [];
       results.push(correct);
       s.results.set(msg.view.turnId!, results);
-      quipBubble(quip(quipKind(correct, streakOf(results), missBy(cards, slot, card.year))), correct, hand);
+      quipBubble(quip(quipKind(correct, streakOf(results), missBy(cards, slot, card.year))), correct);
     }
     return;
   }

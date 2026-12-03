@@ -208,7 +208,7 @@ async function place(run: Run, card: HiddenCard, slot: number, ms: number): Prom
   revealed(run, full, slot, correct, points);
   const hand = document.querySelector('.card.hand');
   moment(correct, hand);
-  quipBubble(quip(quipKind(correct, streakOf(run.points.map((p) => p > 0)), miss)), correct, hand);
+  quipBubble(quip(quipKind(correct, streakOf(run.points.map((p) => p > 0)), miss)), correct);
   return true;
 }
 

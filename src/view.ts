@@ -351,16 +351,21 @@ export function moment(correct: boolean, from: Element | null): void {
   else if (correct) burst(from, { colors: ['#1b9e5a', '#7fd6a3', '#111'], count: 16, pixel: false });
 }
 
-/** A quip in a bubble on the card just turned over (leaving the line with its year above it showing), fading away by itself. */
-export function quipBubble(text: string | null, correct: boolean, from: Element | null): void {
+/**
+ * A quip in a bubble at the top of the screen, over the header and pointing down
+ * at the result line, fading away by itself. It keeps clear of the card in play
+ * and the timeline, so it can stay up while the next card comes in.
+ */
+export function quipBubble(text: string | null, correct: boolean): void {
   document.querySelectorAll('.quip').forEach((old) => old.remove());
-  if (!text || !from) return;
-  const r = from.getBoundingClientRect();
-  const el = h('div', { class: `quip ${correct ? 'good' : 'bad'}`, role: 'status', style: `top:${r.top + r.height / 2}px` }, text);
+  const status = document.querySelector('.screen.play .status');
+  if (!text || !status) return;
+  const el = h('div', { class: `quip ${correct ? 'good' : 'bad'}`, role: 'status' }, text);
   document.body.append(el);
+  el.style.top = `${Math.max(6, status.getBoundingClientRect().top - 10 - el.offsetHeight)}px`;
   setTimeout(() => el.remove(), QUIP_MS);
 }
-const QUIP_MS = 2600;
+const QUIP_MS = 3000;
 
 function burst(from: Element | null, o: { colors: string[]; count: number; pixel: boolean; glyph?: string }): void {
   if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
