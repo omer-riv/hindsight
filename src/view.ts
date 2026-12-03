@@ -118,21 +118,90 @@ export interface TimelineOptions {
 export function timeline(cards: Card[], o: TimelineOptions = {}): HTMLElement {
   // Strata lists from the surface down: the newest layer first, the oldest at the bottom.
   const reverse = surfaceFirst();
-  // The fuller the timeline, the tighter its cards, so that on a phone it fits the screen.
-  const density = cards.length >= 9 ? 'dense denser' : cards.length >= 6 ? 'dense' : '';
-  const list = h('div', { class: ['timeline', o.target && 'target', reverse && 'reverse', density].filter(Boolean).join(' ') });
+  // A long timeline leaves the card in play a smaller photo (in worlds.css). Its own cards keep their size: they fold instead.
+  const length = cards.length >= 9 ? 'long longer' : cards.length >= 6 ? 'long' : '';
+  const list = h('div', { class: ['timeline', o.target && 'target', reverse && 'reverse', length].filter(Boolean).join(' ') });
   const ghost = (i: number) => (o.slot !== i ? null : o.placing ? cardFace(o.placing, 'ghost') : o.wrong ? cardFace(o.wrong, 'ghost wrong') : null);
   const placed = (i: number) => {
     const el = cardFace(cards[i], `placed${cards[i].id === o.kept ? ' kept' : ''}`);
     // How deep the layer lies, from 0 (the newest) to 1 (the oldest), for Strata's soil.
     el.style.setProperty('--layer', String(cards.length > 1 ? (cards.length - 1 - i) / (cards.length - 1) : 0));
+    // A tap on a folded card raises it over the ones after it, and a second tap (or another card) puts it back.
+    el.addEventListener('click', () => {
+      if (!list.classList.contains('folded') && !el.classList.contains('raised')) return;
+      for (const other of list.querySelectorAll('.raised')) if (other !== el) other.classList.remove('raised');
+      el.classList.toggle('raised');
+    });
     return el;
   };
   const parts: Child[] = [];
   for (let i = 0; i <= cards.length; i++) parts.push(ghost(i), i < cards.length ? placed(i) : null);
   if (reverse) parts.reverse();
   list.append(h('div', { class: 'axis' }, reverse ? t('later') : t('earlier')), ...(parts.filter(Boolean) as Node[]), h('div', { class: 'axis' }, reverse ? t('earlier') : t('later')));
+  // Folded once it is on the page (before it is first painted), and again whenever its room changes.
+  new ResizeObserver(() => fold(list)).observe(list);
   return list;
+}
+
+/** How far below the top of a card its first line of words ends, with a little room: what shows of it when folded. */
+function strip(card: HTMLElement): number {
+  const text = card.querySelector<HTMLElement>('.card-text');
+  if (!text) return 28;
+  const line = parseFloat(getComputedStyle(text).lineHeight) || text.offsetHeight;
+  return text.offsetTop + Math.min(line, text.offsetHeight) + 2;
+}
+
+/**
+ * Fits a timeline into its room without making its cards smaller: when they
+ * don't all fit, each card tucks under the one after it (like passes in a
+ * wallet), leaving its year and first line showing. Every card is folded by
+ * the same amount, just enough to fit. The slot the card in play would go in
+ * stays out in full, with the two cards it would go between when there's room.
+ * A card just placed or tapped rises over the cards after it instead (in
+ * worlds.css), which moves nothing. If even folded as far as they go the cards don't fit
+ * (a very small screen), the timeline scrolls.
+ */
+export function fold(list: HTMLElement): void {
+  if (!list.isConnected) return;
+  const cards = [...list.children].filter((c): c is HTMLElement => c.classList.contains('card'));
+  for (const c of cards) {
+    c.style.marginTop = '';
+    c.classList.remove('over');
+  }
+  const need = list.scrollHeight - list.clientHeight;
+  list.classList.toggle('folded', need > 0 && cards.length > 1);
+  if (!list.classList.contains('folded')) return;
+
+  // How far each card starts below the one before it, and how little of that one may show.
+  const steps = cards.map((c, i) => (i ? c.offsetTop - cards[i - 1].offsetTop : 0));
+  const least = cards.map(strip);
+  // Out in full: the slot and the cards either side of it if there's room, or else just the slot.
+  const opened = (roomy: boolean) => {
+    const open = new Set<number>([0]);
+    cards.forEach((c, i) => {
+      if (c.classList.contains('ghost')) (roomy ? [i, i + 1, i + 2] : [i + 1]).forEach((j) => open.add(j));
+    });
+    return open;
+  };
+  let open = opened(true);
+  const tuck = (i: number, show: number) => (open.has(i) ? 0 : Math.max(0, steps[i] - Math.max(show, least[i - 1])));
+  const tucked = (show: number) => cards.reduce((sum, _, i) => sum + tuck(i, show), 0);
+  if (tucked(0) < need) open = opened(false);
+
+  // The most of each card that can show with them all fitting.
+  let lo = 0;
+  let hi = Math.max(...steps);
+  for (let k = 0; k < 20; k++) {
+    const mid = (lo + hi) / 2;
+    if (tucked(mid) >= need) lo = mid;
+    else hi = mid;
+  }
+  cards.forEach((c, i) => {
+    const by = tuck(i, lo);
+    if (!by) return;
+    c.style.marginTop = `${parseFloat(getComputedStyle(c).marginTop) - by}px`;
+    c.classList.add('over');
+  });
 }
 
 // ---- Drag and drop ----------------------------------------------------------
@@ -158,10 +227,18 @@ function slotAt(y: number): number | null {
   const list = document.querySelector<HTMLElement>('.timeline.target');
   if (!list || y < list.getBoundingClientRect().top) return null;
   const cards = [...list.querySelectorAll<HTMLElement>('.card.placed')];
-  const above = cards.filter((c) => {
-    const r = c.getBoundingClientRect();
-    return r.top + r.height / 2 < y;
-  }).length;
+  // Held over the slot already open, it stays there, however the cards around it have unfolded.
+  const ghost = list.querySelector<HTMLElement>('.card.ghost');
+  const g = ghost?.getBoundingClientRect();
+  const above =
+    ghost && g && y >= g.top && y <= g.bottom
+      ? cards.filter((c) => c.compareDocumentPosition(ghost) & Node.DOCUMENT_POSITION_FOLLOWING).length
+      : cards.filter((c) => {
+          // A folded card is only the part of it that shows, above the next card.
+          const r = c.getBoundingClientRect();
+          const next = c.nextElementSibling?.classList.contains('card') ? c.nextElementSibling.getBoundingClientRect().top : r.bottom;
+          return r.top + (Math.min(r.bottom, next) - r.top) / 2 < y;
+        }).length;
   // Listed newest first, the cards above are the newest ones: it goes before all of those.
   return list.classList.contains('reverse') ? cards.length - above : above;
 }

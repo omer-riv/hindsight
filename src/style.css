@@ -968,20 +968,9 @@ body.dragging .drag-hint {
 }
 
 /* ---- The timeline, drag only ---- */
-/* The slot the dragged card would go in opens up between the cards. */
+/* The slot the dragged card would go in pops up between the cards (at its full height from the start, which folding the timeline measures). */
 .timeline .card.ghost {
-  animation: slot-open 0.18s ease-out;
-}
-@keyframes slot-open {
-  from {
-    max-height: 0;
-    opacity: 0;
-    padding-block: 0;
-  }
-  to {
-    max-height: 180px;
-    opacity: 1;
-  }
+  animation: pop 0.18s ease-out;
 }
 body.dragging .timeline.target {
   outline: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent);

@@ -57,7 +57,7 @@ Every world is a journey down, and the progress you make is how far you've gone 
 
 ## On a phone
 
-During a turn the play screen is exactly the phone's height, so nothing needs scrolling. The card in play is on top (its photo shrinking to fit), and the timeline takes the rest. Timeline cards are compact, with the year on the left (in Hebrew too) where a right thumb dragging a card doesn't cover it. They get tighter as the timeline fills: one line each from 6 cards, and smaller still from 9. On a Pixel 9 a full 10-card timeline fits whole. On a smaller phone only the timeline scrolls, and holding a card near its edge scrolls it.
+During a turn the play screen is exactly the phone's height, so nothing needs scrolling. The card in play is on top (its photo shrinking to fit as the timeline grows), and the timeline takes the rest. Timeline cards are compact, with the year beside the first line of words, on the left (in Hebrew too) where a right thumb dragging a card doesn't cover it. They keep one size all game. When they don't all fit, each tucks under the next like passes in a wallet, leaving its year and first line showing, folded just enough to fit (`fold` in `src/view.ts`). While a card is dragged over the timeline, the slot it would go in opens in full, with the two cards either side of it when there's room. A card just placed rises out of the stack for a moment, and tapping a folded card raises it to read the rest. A full timeline fits whole down to an iPhone in Safari (390 × 664). Only on a screen too short for even the folded cards does the timeline scroll, and holding a card near its edge scrolls it.
 
 ## Placing a card
 

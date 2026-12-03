@@ -1805,15 +1805,20 @@ div.world-tile .world-play {
 /* ---- Timeline cards: the year on the left, the words, a small photo ---- */
 [data-world] .timeline .card:not(.hand) {
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: 'year cat thumb' 'year text thumb';
+  grid-template-areas: 'year text thumb' 'year cat thumb';
   column-gap: 12px;
   row-gap: 1px;
-  align-items: center;
-  padding-block: 7px;
+  align-items: start;
+  padding-block: 5px 6px;
 }
 /* In Hebrew the grid runs right to left, so the year goes last to land on the left. */
 [dir='rtl'][data-world] .timeline .card:not(.hand) {
-  grid-template-areas: 'thumb cat year' 'thumb text year';
+  grid-template-areas: 'thumb text year' 'thumb cat year';
+}
+/* The words come first and the year sits beside their first line, so a folded card still shows both. */
+[data-world] .timeline .card:not(.hand) .card-year {
+  line-height: 1;
+  padding-top: 1px;
 }
 [data-world] .timeline .card:not(.hand) .card-year {
   min-width: 2.6em;
@@ -1835,37 +1840,6 @@ div.world-tile .world-play {
   width: 34px;
   height: 34px;
 }
-/* Fuller: one line each, and no category. */
-[data-world] .timeline.dense .card:not(.hand) {
-  padding-block: 5px;
-  grid-template-areas: 'year text thumb';
-}
-[dir='rtl'][data-world] .timeline.dense .card:not(.hand) {
-  grid-template-areas: 'thumb text year';
-}
-[data-world] .timeline.dense .card:not(.hand) .card-cat {
-  display: none;
-}
-[data-world] .timeline.dense .card:not(.hand) .card-text {
-  -webkit-line-clamp: 1;
-  font-size: 13.5px;
-}
-[data-world] .timeline.dense .card-thumb {
-  width: 26px;
-  height: 26px;
-}
-[data-world] .timeline.denser .card:not(.hand) {
-  padding-block: 3px;
-}
-[data-world] .timeline.denser .card:not(.hand) .card-year {
-  font-size: 16px;
-}
-[data-world] .timeline.denser .card:not(.hand) .card-text {
-  font-size: 13px;
-}
-[data-world] .timeline.denser .card-thumb {
-  display: none;
-}
 [data-world] .timeline .axis {
   font-size: 10px;
 }
@@ -1877,16 +1851,9 @@ div.world-tile .world-play {
   font-size: 17px;
   min-width: 2.6rem;
 }
-/* Every line of the chart is the same height too: room for two lines of words whether
-   the event needs them or not, and once the chart is fuller, one fixed row (a thumbnail fits it). */
+/* Every line of the chart is the same height too: room for two lines of words whether the event needs them or not. */
 [data-world='hindsight'] .timeline .card:not(.hand) .card-text {
   min-height: 2.5em;
-}
-[data-world='hindsight'] .timeline.dense .card:not(.hand) .card-text {
-  min-height: 0;
-}
-[data-world='hindsight'] .timeline.dense .card:not(.hand) {
-  grid-template-rows: 26px;
 }
 /* Strata's slabs are tighter, and their pixel year smaller. */
 [data-world='strata'] .timeline .card:not(.hand) {
@@ -1910,36 +1877,26 @@ div.world-tile .world-play {
 .journey-scene.throwback .band.feed .app {
   display: none;
 }
-/* Cards never squash: when there isn't room, the timeline scrolls instead. */
+/* Cards never squash: when there isn't room they fold under one another (fold in view.ts), and only past that does the timeline scroll. */
 [data-world] .screen.play .timeline > * {
   flex-shrink: 0;
 }
-/* A full timeline takes room from the photo of the card in play. */
-[data-world] .screen.play:has(.timeline.dense) .card.hand .card-photo {
+/* A folded card is tucked under the next one, whose top edge casts a little shadow over it. */
+[data-world] .timeline .card.over {
+  filter: drop-shadow(0 -3px 3px rgb(0 0 0 / 18%));
+}
+[data-world] .timeline.folded .card.placed {
+  cursor: pointer;
+}
+/* A card just placed, or tapped, rises out of the stack over the cards after it. */
+[data-world] .timeline.folded .card:is(.kept, .raised) {
+  z-index: 1;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 30%));
+}
+/* A long timeline takes room from the photo of the card in play. */
+[data-world] .screen.play:has(.timeline.long) .card.hand .card-photo {
   height: clamp(64px, 11dvh, 130px);
 }
-[data-world] .screen.play:has(.timeline.denser) .card.hand .card-photo {
+[data-world] .screen.play:has(.timeline.longer) .card.hand .card-photo {
   height: clamp(56px, 9dvh, 110px);
-}
-[data-world] .timeline.dense .post-head {
-  display: none;
-}
-[data-world] .screen.play .timeline.denser {
-  gap: 3px;
-}
-[data-world] .timeline.denser .card:not(.hand) {
-  padding-block: 2px;
-}
-[data-world] .timeline.denser .card:not(.hand) .card-text {
-  font-size: 12.5px;
-  line-height: 1.2;
-}
-[data-world] .timeline.denser .card:not(.hand) .card-year {
-  font-size: 15px;
-}
-[data-world='strata'] .timeline.denser .card:not(.hand) .card-year {
-  font-size: 11px;
-}
-[data-world='hindsight'] .timeline.denser .card.placed .card-year {
-  font-size: 17px;
 }
