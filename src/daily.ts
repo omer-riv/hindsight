@@ -173,12 +173,11 @@ function next(run: Run): void {
           { class: 'stage' },
           h('div', { class: 'status yours' }, t('cardOf', { n: run.index + 1, total: DAILY_CARDS })),
           hand,
-          h('p', { class: error ? 'drag-hint error' : 'drag-hint' }, error ? t('dailyError') : t('dragHint')),
+          error && h('p', { class: 'drag-hint error' }, t('dailyError')),
         ),
         h(
           'div',
           { class: 'panel timeline-panel' },
-          h('div', { class: 'panel-title' }, t('yourTimeline')),
           timeline(run.timeline, { target: !placing, slot, placing: card }),
         ),
       ),
@@ -232,7 +231,6 @@ function revealed(run: Run, card: Card, slot: number, correct: boolean, points: 
         h(
           'div',
           { class: 'panel timeline-panel' },
-          h('div', { class: 'panel-title' }, t('yourTimeline')),
           timeline(run.timeline, correct ? { kept: card.id } : { slot, wrong: card }),
         ),
       ),
@@ -288,13 +286,13 @@ function result(run: Run): void {
         h(
           'div',
           { class: 'winner' },
-          h('div', { class: 'muted' }, `${t('dailyResult')} · ${run.day}`),
+          h('div', { class: 'muted' }, run.day),
           h('div', { class: 'big-score', dir: 'ltr' }, t('resultBig', { score: formatNumber(total(run)), vision: vision(right(run)) })),
           h('p', { class: 'muted' }, t('resultSub', { right: right(run), score: formatNumber(total(run)), time: clock(run.ms) })),
         ),
         shareButton,
         h('p', { class: 'muted center-text' }, t('comeBack', { time: midnight })),
-        h('div', { class: 'panel' }, h('div', { class: 'panel-title' }, t('yourTimeline')), timeline(run.timeline)),
+        h('div', { class: 'panel' }, timeline(run.timeline)),
         h('button', { class: 'btn', onclick: () => leave() }, t('home')),
       ),
     );

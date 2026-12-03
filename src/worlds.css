@@ -21,13 +21,6 @@
 .chooser {
   gap: 14px;
 }
-.choose-title {
-  margin: 4px 0 6px;
-  text-align: center;
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--muted);
-}
 .world-tile {
   appearance: none;
   border: 0;
@@ -271,7 +264,7 @@
   color: var(--accent);
   text-shadow: 2px 2px 0 var(--soil);
 }
-[data-world='strata'] :is(.btn, .field, .panel, .rules, .code-card, .score, .standings li, .daily-card, .chip, .card) {
+[data-world='strata'] :is(.btn, .field, .panel, .code-card, .score, .standings li, .daily-card, .chip, .card) {
   border: 0;
   border-radius: 0;
   margin: 4px;
@@ -310,7 +303,7 @@
   color: var(--soil);
   box-shadow: var(--px);
 }
-[data-world='strata'] :is(.panel, .rules, .code-card, .score, .standings li) {
+[data-world='strata'] :is(.panel, .code-card, .score, .standings li) {
   background: var(--panel);
   box-shadow: var(--px);
 }
@@ -621,7 +614,7 @@
   border: 0;
   background: none;
 }
-[data-world='hindsight'] :is(.panel, .rules, .code-card, .score, .standings li) {
+[data-world='hindsight'] :is(.panel, .code-card, .score, .standings li) {
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: none;
@@ -1212,7 +1205,7 @@
   border: 0;
   background: none;
 }
-[data-world='throwback'] :is(.panel, .rules, .code-card, .score, .standings li) {
+[data-world='throwback'] :is(.panel, .code-card, .score, .standings li) {
   background: var(--panel);
   border: 1px solid var(--line);
   box-shadow: none;
@@ -1653,16 +1646,11 @@ div.world-tile .world-play {
   font-weight: 800;
   cursor: pointer;
 }
-.look-title {
-  margin-top: 10px;
-  padding: 0 14px;
-  font-size: 13px;
-  color: #a0a0ad;
-}
 .looks {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
+  margin-top: 10px;
   padding: 0 10px;
 }
 .look-option {

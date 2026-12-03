@@ -152,14 +152,6 @@ input {
 }
 
 /* ---- Controls ---- */
-.label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--muted);
-}
 .field {
   width: 100%;
   padding: 14px 16px;
@@ -262,23 +254,6 @@ input {
   }
 }
 
-.rules {
-  background: var(--panel);
-  border-radius: var(--radius);
-  padding: 4px 16px;
-  box-shadow: var(--shadow);
-}
-.rules summary {
-  cursor: pointer;
-  font-weight: 700;
-  padding: 10px 0;
-}
-.rules ol {
-  margin: 0 0 12px;
-  padding-left: 20px;
-  line-height: 1.5;
-  color: var(--muted);
-}
 
 /* ---- Lobby ---- */
 .bar {

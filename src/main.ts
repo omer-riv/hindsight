@@ -52,10 +52,6 @@ function readName(input: HTMLInputElement): string | null {
   return name;
 }
 
-function rules(): HTMLElement {
-  return h('details', { class: 'rules' }, h('summary', {}, t('howToPlay')), h('ol', {}, h('li', {}, t('rule1')), h('li', {}, t('rule2')), h('li', {}, t('rule3')), h('li', {}, t('rule4'))));
-}
-
 // ---- The first screen: which game ---------------------------------------
 
 /** A little picture of each world for its tile: a cut through the ground, the top of an eye chart, or a feed. */
@@ -131,7 +127,6 @@ function throwbackTile(): HTMLElement {
       },
       t('play', {}, w),
     ),
-    h('span', { class: 'look-title' }, t('lookTitle', {}, w)),
     h('span', { class: 'looks' }, ...LOOKS.map(look)),
   );
 }
@@ -147,7 +142,6 @@ function chooser(): void {
       'section',
       { class: 'screen chooser' },
       h('div', { class: 'bar' }, h('button', { class: 'btn ghost small', onclick: resetAll }, t('reset')), langButton(chooser)),
-      h('p', { class: 'choose-title' }, t('chooseTitle')),
       ...WORLDS.map((w) => (w === 'throwback' ? throwbackTile() : worldTile(w))),
     ),
   );
@@ -188,7 +182,7 @@ function home(error?: string): void {
     'div',
     { class: 'daily-card' },
     h('div', { class: 'daily-title' }, h('span', { class: 'daily-badge' }, '★'), t('daily')),
-    h('p', { class: 'muted' }, today.done ? t('dailyDone', { right: today.right, score: formatNumber(today.score), vision: vision(today.right) }) : t('dailyBlurb')),
+    today.done && h('p', { class: 'muted' }, t('dailyDone', { right: today.right, score: formatNumber(today.score), vision: vision(today.right) })),
     h('button', { class: 'btn primary', onclick: () => dailyScreen(home) }, today.done ? t('seeResult') : today.started ? t('resumeDaily') : t('playDaily')),
   );
 
@@ -198,18 +192,16 @@ function home(error?: string): void {
       { class: 'screen home' },
       h('div', { class: 'bar' }, logo(), langButton(() => home(error))),
       h('p', { class: 'slogan' }, t('slogan')),
-      h('p', { class: 'tagline' }, t('tagline')),
       error && h('p', { class: 'error' }, error),
       daily,
       h(
         'div',
         { class: 'panel friends' },
-        h('label', { class: 'label' }, t('yourName'), name),
+        name,
         create,
         h('div', { class: 'or' }, h('span', {}, t('orJoin'))),
         h('div', { class: 'join-row' }, code, join),
       ),
-      rules(),
       h('button', { class: 'btn link', onclick: chooser }, t('switchGame')),
     ),
   );
@@ -240,10 +232,9 @@ async function openLink(code: string): Promise<void> {
       { class: 'screen home' },
       h('div', { class: 'bar' }, logo(), langButton(() => openLink(code))),
       h('p', { class: 'tagline' }, host ? t('invitedBy', { name: host.name }) : t('invited')),
-      h('p', { class: 'muted' }, view.phase === 'lobby' ? t('inLobby', { n: view.players.length }) : t('started')),
-      h('label', { class: 'label' }, t('yourName'), name),
+      view.phase !== 'lobby' && h('p', { class: 'muted' }, t('started')),
+      name,
       go,
-      rules(),
       h('button', { class: 'btn link', onclick: () => home() }, t('ownGame')),
     ),
   );
@@ -429,7 +420,7 @@ function lobby(s: Session, v: GameView): void {
       h(
         'div',
         { class: 'panel' },
-        h('div', { class: 'panel-title' }, host ? t('settings') : t('settingsHost')),
+        h('div', { class: 'panel-title' }, t('settings')),
         h(
           'div',
           { class: 'setting' },
@@ -455,7 +446,6 @@ function lobby(s: Session, v: GameView): void {
         choice(t('timePerTurn'), TURN_OPTIONS, v.settings.turnSeconds, (n) => (n ? t('seconds', { n }) : t('noLimit')), (turnSeconds) => set({ turnSeconds })),
       ),
       host ? h('button', { class: 'btn primary big', onclick: () => send(s, { t: 'start' }) }, v.players.length < 2 ? t('startSolo') : t('startGame')) : h('p', { class: 'muted center-text' }, t('waitingHost')),
-      rules(),
     ),
   );
 }
@@ -548,14 +538,14 @@ function game(s: Session, v: GameView): void {
       bar(s, h('span', { class: 'muted small-text', dir: 'ltr' }, v.code)),
       offline(s),
       scoreboard(s, v, shown?.id ?? null),
-      h('div', { class: 'stage' }, status, v.current?.remainingMs != null && timer, v.reveal && countdown(REVEAL_MS, v.reveal.remainingMs), hand, mine && h('p', { class: 'drag-hint' }, t('dragHint'))),
+      h('div', { class: 'stage' }, status, v.current?.remainingMs != null && timer, v.reveal && countdown(REVEAL_MS, v.reveal.remainingMs), hand),
       h(
         'div',
         { class: 'panel timeline-panel' },
         h(
           'div',
           { class: 'panel-title' },
-          shown ? (shown.id === s.you ? t('yourTimeline') : t('theirTimeline', { name: shown.name })) : '',
+          shown && shown.id !== s.you ? t('theirTimeline', { name: shown.name }) : '',
           !watchingTurn && h('button', { class: 'btn link small', onclick: () => ((s.viewing = null), render()) }, t('backToTurn')),
         ),
         list,
@@ -596,7 +586,6 @@ function finished(s: Session, v: GameView): void {
         { class: 'winner' },
         h('div', { class: 'trophy' }, { strata: '💰', hindsight: '👓', throwback: '🔥' }[world]),
         h('h1', {}, winner ? (mine ? t('youWin') : t('theyWin', { name: winner.name })) : t('gameOver')),
-        winner && h('p', { class: 'muted' }, t('inOrder', { n: winner.cards.length })),
       ),
       h('ol', { class: 'standings' }, ...ranked.map((p) => h('li', {}, avatar(p), h('span', {}, p.id === s.you ? t('you') : p.name), h('b', {}, String(p.cards.length))))),
       winner && h('div', { class: 'panel' }, h('div', { class: 'panel-title' }, mine ? t('yourWinning') : t('theirWinning', { name: winner.name })), h('div', { class: 'timeline' }, ...winner.cards.map((c) => cardFace(c)))),
