@@ -56,6 +56,12 @@ const imgUrl = (file: string) => new URL(`img/${file}`, document.baseURI).href;
  * ("hand") shows its photo across the top, and once turned over, who took it;
  * cards in a timeline show a small round one.
  */
+/** A bar that empties over `totalMs`, already `leftMs` from the end, so a re-render picks up where it was rather than starting over. */
+export function countdown(totalMs: number, leftMs: number): HTMLElement {
+  const left = Math.max(0, Math.min(totalMs, leftMs));
+  return h('div', { class: 'timer drain' }, h('i', { style: `animation-duration:${totalMs}ms;animation-delay:${left - totalMs}ms` }));
+}
+
 export function cardFace(card: HiddenCard | Card, extra = ''): HTMLElement {
   const revealed = 'year' in card;
   const hand = extra.split(' ').includes('hand');

@@ -12,6 +12,7 @@ import {
   DEFAULT_TURN,
   DEFAULT_WIN,
   MAX_PLAYERS,
+  REVEAL_MS,
   TURN_OPTIONS,
   WIN_OPTIONS,
   DAILY_CARDS,
@@ -27,10 +28,8 @@ import {
   type Phase,
 } from './shared';
 
-export { fits };
+export { fits, REVEAL_MS };
 
-/** How long everyone sees a placed card turned over before the next turn. */
-export const REVEAL_MS = 4000;
 /** A placement still on its way when the time runs out still counts. */
 export const GRACE_MS = 1000;
 /** A game nobody touches is cleared after this long. */

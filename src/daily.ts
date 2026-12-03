@@ -5,7 +5,7 @@
 // device as it goes, so a reload carries on rather than starting over.
 import { formatNumber, t } from './i18n';
 import { DAILY_CARDS, dailyPoints, dayOf, fits, type Card, type DailyPuzzle, type DailyReveal, type HiddenCard } from './shared';
-import { cardFace, draggable, h, langButton, logo, moment, show, timeline, vibrate } from './view';
+import { cardFace, countdown, draggable, h, langButton, logo, moment, show, timeline, vibrate } from './view';
 import { setDepth, shareMarks, vision, world } from './world';
 import { feedEra, journey, moveDown } from './journey';
 
@@ -63,7 +63,7 @@ async function fetchJson<T>(url: URL): Promise<T> {
 let leave: () => void = () => {};
 
 /** How long a turned-over card stays up before the run moves on by itself: the flip and its moment play out, and the year can be read. */
-const AUTO_NEXT_MS = 2000;
+const AUTO_NEXT_MS = 1300;
 let autoNext = 0;
 
 export async function dailyScreen(goHome: () => void): Promise<void> {
@@ -209,6 +209,7 @@ async function place(run: Run, card: HiddenCard, slot: number, ms: number): Prom
 }
 
 function revealed(run: Run, card: Card, slot: number, correct: boolean, points: number): void {
+  const ends = performance.now() + AUTO_NEXT_MS;
   const draw = () =>
     show(
       h(
@@ -221,6 +222,7 @@ function revealed(run: Run, card: Card, slot: number, correct: boolean, points: 
           'div',
           { class: 'stage' },
           h('div', { class: `status ${correct ? 'good' : 'bad'}` }, correct ? `${t('plusPoints', { n: points })} · ${card.year}` : t('dailyWrong', { year: card.year })),
+          countdown(AUTO_NEXT_MS, ends - performance.now()),
           cardFace(card, `hand flip ${correct ? 'right' : 'wrong'}`),
         ),
         h(

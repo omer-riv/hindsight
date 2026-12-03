@@ -26,6 +26,8 @@ export const DEFAULT_WIN = 10;
 /** Seconds a player has to place a card; 0 is no limit. */
 export const TURN_OPTIONS = [30, 60, 90, 0];
 export const DEFAULT_TURN = 60;
+/** How long everyone sees a placed card turned over before the next turn. */
+export const REVEAL_MS = 2500;
 export const MAX_PLAYERS = 8;
 export const MAX_NAME = 20;
 

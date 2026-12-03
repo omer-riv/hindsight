@@ -639,6 +639,17 @@ input {
 .timer.low i {
   background: var(--bad);
 }
+/* After an answer: empties until the next card comes up. */
+.timer.drain i {
+  width: 100%;
+  transition: none;
+  animation: drain linear forwards;
+}
+@keyframes drain {
+  to {
+    width: 0;
+  }
+}
 
 .timeline {
   display: flex;

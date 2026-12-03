@@ -14,6 +14,7 @@ import {
   DAILY_CARDS,
   MAX_NAME,
   MAX_PLAYERS,
+  REVEAL_MS,
   TURN_OPTIONS,
   WIN_OPTIONS,
   cleanName,
@@ -23,7 +24,7 @@ import {
   type PlayerView,
   type ServerMessage,
 } from './shared';
-import { cardFace, draggable, h, langButton, logo, moment, show, timeline, vibrate, type Child } from './view';
+import { cardFace, countdown, draggable, h, langButton, logo, moment, show, timeline, vibrate, type Child } from './view';
 
 applyLang();
 applyWorld();
@@ -534,7 +535,7 @@ function game(s: Session, v: GameView): void {
       bar(s, h('span', { class: 'muted small-text', dir: 'ltr' }, v.code)),
       offline(s),
       scoreboard(s, v, shown?.id ?? null),
-      h('div', { class: 'stage' }, status, v.current?.remainingMs != null && timer, hand, mine && h('p', { class: 'drag-hint' }, t('dragHint'))),
+      h('div', { class: 'stage' }, status, v.current?.remainingMs != null && timer, v.reveal && countdown(REVEAL_MS, v.reveal.remainingMs), hand, mine && h('p', { class: 'drag-hint' }, t('dragHint'))),
       h(
         'div',
         { class: 'panel timeline-panel' },
